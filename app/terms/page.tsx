@@ -2,11 +2,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+
 export const metadata: Metadata = {
-  title: "Terms & Conditions | Aether AI Solutions",
+  title: "Terms & Conditions",
+
   description:
-    "Terms governing the use of Aether AI Solutions websites, software products, AI services and business solutions.",
+    "Official Terms & Conditions of Aether AI Solutions, a sole proprietorship owned and operated by Akash Rajpoot, India.",
+
+  alternates: {
+    canonical: "/terms",
+  },
+
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Aether AI Solutions",
+    url: "https://aetheraisolutions.in/terms",
+    title: "Terms & Conditions | Aether AI Solutions",
+    description:
+      "Official legal terms governing Aether AI Solutions websites, software products, AI services, and business solutions.",
+  },
 };
+
 
 const sections = [
   {
@@ -115,7 +132,7 @@ export default function TermsPage() {
         </h1>
 
         <p className="mt-4 text-sm text-slate-400">
-          Last updated: November 19, 2026
+          Last updated: December 13, 2026
         </p>
 
         <p className="mt-8 leading-relaxed text-slate-300">
@@ -124,6 +141,85 @@ export default function TermsPage() {
           software products, artificial intelligence
           solutions and professional technology services.
         </p>
+
+        {/* BUSINESS IDENTITY & OWNERSHIP */}
+
+        <article className="mt-10 rounded-2xl border border-yellow-500/20 bg-gradient-to-br from-yellow-500/[0.06] to-white/[0.025] p-6 md:p-8">
+
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-yellow-400">
+            Business Identity
+          </p>
+
+          <h2 className="mt-4 text-2xl font-bold text-white">
+            Legal Ownership & Business Information
+          </h2>
+
+          <p className="mt-5 leading-relaxed text-slate-300">
+            Aether AI Solutions is an independent technology
+            business operating in India as a sole proprietorship
+            owned and operated by Akash Rajpoot.
+          </p>
+
+          <p className="mt-4 leading-relaxed text-slate-300">
+            References to Aether AI Solutions, we, us, or our
+            in these Terms &amp; Conditions refer to Akash Rajpoot,
+            carrying on business under the name Aether AI Solutions,
+            unless otherwise specified in an applicable agreement.
+          </p>
+
+          <dl className="mt-8 grid gap-4 sm:grid-cols-2">
+
+            {[
+              {
+                label: "Business Name",
+                value: "Aether AI Solutions",
+              },
+              {
+                label: "Founder & Proprietor",
+                value: "Akash Rajpoot",
+              },
+              {
+                label: "Business Structure",
+                value: "Sole Proprietorship",
+              },
+              {
+                label: "Country of Operation",
+                value: "India",
+              },
+              {
+                label: "Official Website",
+                value: "aetheraisolutions.in",
+              },
+              {
+                label: "Official Contact",
+                value: "hello@aetheraisolutions.in",
+              },
+            ].map((item) => (
+              <div
+                key={item.label}
+                className="min-w-0 rounded-xl border border-white/10 bg-white/[0.025] p-5"
+              >
+                <dt className="text-xs font-medium uppercase tracking-wider text-slate-400">
+                  {item.label}
+                </dt>
+
+                <dd className="mt-2 break-words text-base font-semibold text-white">
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+
+          </dl>
+
+          <Link
+            href="/about#founder"
+            className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-yellow-400 transition hover:text-yellow-300"
+          >
+            Learn more about our founder →
+          </Link>
+
+        </article>
+
 
         <div className="mt-12 space-y-6">
           {sections.map((section) => (

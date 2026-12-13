@@ -2,17 +2,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+
 export const metadata: Metadata = {
-  title: "Privacy Policy | Aether AI Solutions",
+  title: "Privacy Policy",
+
   description:
-    "Privacy Policy of Aether AI Solutions, covering AI product engineering, enterprise software, SaaS, automation and personal data protection.",
+    "Official Privacy Policy of Aether AI Solutions, a sole proprietorship owned and operated by Akash Rajpoot, covering artificial intelligence, software services, SaaS products and personal data protection.",
+
+  alternates: {
+    canonical: "/privacy",
+  },
+
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: "Aether AI Solutions",
+    url: "https://aetheraisolutions.in/privacy",
+    title: "Privacy Policy | Aether AI Solutions",
+    description:
+      "Our approach to privacy, responsible AI, information security and personal data protection.",
+  },
 };
+
 
 const sections = [
   {
     title: "1. Introduction",
     content: [
-      "Aether AI Solutions (\"Aether AI\", \"we\", \"our\" or \"us\") is an AI Product Engineering Studio based in India.",
+      
+"Aether AI Solutions (\"Aether AI\", \"we\", \"our\" or \"us\") is an independent AI-native software engineering and digital product business operating in India as a sole proprietorship owned and operated by Akash Rajpoot.",
+
       "We design, develop, integrate, deploy and support artificial intelligence systems, enterprise software, SaaS platforms, digital products, intelligent agents, business automation and data intelligence solutions.",
       "This Privacy Policy explains how personal information is collected, used, processed, stored and disclosed when you interact with our website, products or services.",
     ],
@@ -263,7 +282,7 @@ export default function PrivacyPage() {
           </p>
 
           <p className="text-sm text-slate-400">
-            Last updated: November 19, 2026
+            Last updated: December 13, 2026
           </p>
 
           <div className="mt-8 h-px bg-gradient-to-r from-amber-400/50 via-white/10 to-transparent" />
@@ -377,9 +396,34 @@ export default function PrivacyPage() {
                 Aether AI Solutions
               </p>
 
-              <p>AI Product Engineering Studio</p>
+           
+              <p>
+                AI-Native Software Engineering & Digital Products
+              </p>
+
+              <p>
+                <span className="font-medium text-white">
+                  Founder &amp; Proprietor:
+                </span>{" "}
+                Akash Rajpoot
+              </p>
+
+              <p>
+                <span className="font-medium text-white">
+                  Business Structure:
+                </span>{" "}
+                Sole Proprietorship
+              </p>
 
               <p>India</p>
+
+              <Link
+                href="/about#founder"
+                className="inline-flex text-sm text-amber-400 hover:underline"
+              >
+                About Our Founder →
+              </Link>
+
 
               <p>
                 Email:{" "}
@@ -416,7 +460,7 @@ export default function PrivacyPage() {
               href="mailto:hello@aetheraisolutions.in?subject=Privacy%20Request%20%2F%20Grievance"
               className="mt-8 inline-flex items-center rounded-full bg-amber-400 px-6 py-3 text-sm font-semibold text-black transition hover:bg-amber-300"
             >
-              Contact Privacy Team →
+              Submit a Privacy Request →
             </a>
 
           </section>
