@@ -19,14 +19,15 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
-type Market = "india" | "international";
+type Market = "india" | "uk" | "international";
 
 type Plan = {
   name: string;
   eyebrow: string;
   icon: LucideIcon;
-  indiaPrice: string;
-  internationalPrice: string;
+indiaPrice: string;
+ukPrice: string;
+internationalPrice: string;
   description: string;
   features: string[];
   popular?: boolean;
@@ -37,8 +38,9 @@ const plans: Plan[] = [
     name: "Business Website",
     eyebrow: "WEB DEVELOPMENT",
     icon: Globe,
-    indiaPrice: "₹35,000+",
-    internationalPrice: "$750+",
+  indiaPrice: "₹50,000+",
+ukPrice: "£1,000+",
+internationalPrice: "$1,500+",
     description:
       "Premium business websites designed to establish credibility, attract customers, and support business growth.",
     features: [
@@ -56,8 +58,9 @@ const plans: Plan[] = [
     name: "AI Automation",
     eyebrow: "BUSINESS AUTOMATION",
     icon: Workflow,
-    indiaPrice: "₹50,000+",
-    internationalPrice: "$1,200+",
+    indiaPrice: "₹1,25,000+",
+ukPrice: "£2,500+",
+internationalPrice: "$3,500+",
     description:
       "Connect business applications and automate repetitive operations through intelligent workflows.",
     features: [
@@ -75,8 +78,9 @@ const plans: Plan[] = [
     name: "AI Agent Development",
     eyebrow: "INTELLIGENT AI AGENTS",
     icon: Bot,
-    indiaPrice: "₹75,000+",
-    internationalPrice: "$1,800+",
+   indiaPrice: "₹1,00,000+",
+ukPrice: "£2,000+",
+internationalPrice: "$2,500+",
     description:
       "Custom AI assistants and agents designed around your business knowledge, tools, and workflows.",
     features: [
@@ -95,8 +99,9 @@ const plans: Plan[] = [
     name: "Launchpad MVP",
     eyebrow: "AI PRODUCT DEVELOPMENT",
     icon: Rocket,
-    indiaPrice: "₹1.5L+",
-    internationalPrice: "$4,000+",
+   indiaPrice: "₹2,50,000+",
+ukPrice: "£5,000+",
+internationalPrice: "$6,000+",
     description:
       "Turn a validated business idea into a working full-stack digital product with focused AI capabilities.",
     features: [
@@ -114,8 +119,9 @@ const plans: Plan[] = [
     name: "Scale Product",
     eyebrow: "SAAS & SOFTWARE ENGINEERING",
     icon: Code2,
-    indiaPrice: "₹4L+",
-    internationalPrice: "$10,000+",
+    indiaPrice: "₹5,00,000+",
+ukPrice: "£10,000+",
+internationalPrice: "$12,000+",
     description:
       "Build scalable SaaS products and integrated business applications with intelligent capabilities.",
     features: [
@@ -134,8 +140,9 @@ const plans: Plan[] = [
     name: "AI Transformation",
     eyebrow: "ADVANCED AI ENGINEERING",
     icon: Brain,
-    indiaPrice: "₹10L+",
-    internationalPrice: "$25,000+",
+   indiaPrice: "₹12,00,000+",
+ukPrice: "£25,000+",
+internationalPrice: "$30,000+",
     description:
       "Advanced AI systems engineered around complex workflows, proprietary data, and multiple business applications.",
     features: [
@@ -154,8 +161,9 @@ const plans: Plan[] = [
     name: "Enterprise Solutions",
     eyebrow: "ENTERPRISE TECHNOLOGY",
     icon: Building2,
-    indiaPrice: "Custom Quote",
-    internationalPrice: "Custom Quote",
+   indiaPrice: "Custom Quote",
+ukPrice: "Custom Quote",
+internationalPrice: "Custom Quote",
     description:
       "Purpose-built software, AI infrastructure, and enterprise systems designed for complex organizational requirements.",
     features: [
@@ -172,13 +180,15 @@ const plans: Plan[] = [
   },
 ];
 
+
 const carePlans = [
   {
     name: "Essential Care",
-    indiaPrice: "₹15,000",
-    internationalPrice: "$350",
+    indiaPrice: "₹20,000",
+    ukPrice: "£300",
+    internationalPrice: "$450",
     description:
-      "Reliable maintenance for websites, applications, and digital products.",
+      "Ongoing technical maintenance and operational support for business websites, applications, and digital products.",
     features: [
       "Defined monthly maintenance scope",
       "Bug fixes within agreed limits",
@@ -189,10 +199,11 @@ const carePlans = [
   },
   {
     name: "Growth Care",
-    indiaPrice: "₹35,000",
-    internationalPrice: "$800",
+    indiaPrice: "₹40,000",
+    ukPrice: "£750",
+    internationalPrice: "$1,000",
     description:
-      "Continuous optimization for growing applications and AI-powered systems.",
+      "Continuous engineering, AI optimization, and technical enhancements for growing businesses.",
     features: [
       "Everything in Essential Care",
       "Defined monthly enhancement hours",
@@ -205,10 +216,11 @@ const carePlans = [
   },
   {
     name: "Scale & Reliability",
-    indiaPrice: "₹60,000+",
-    internationalPrice: "$1,500+",
+    indiaPrice: "₹75,000+",
+    ukPrice: "£1,500+",
+    internationalPrice: "$2,000+",
     description:
-      "Expanded maintenance and reliability support for more demanding systems.",
+      "Advanced engineering support for demanding SaaS platforms, AI systems, and business-critical applications.",
     features: [
       "Expanded maintenance coverage",
       "Monitoring where configured",
@@ -220,26 +232,47 @@ const carePlans = [
   },
 ];
 
+
+
 export default function Pricing() {
   const [market, setMarket] = useState<Market>("india");
 
-  const isIndia = market === "india";
-    const getContactLink = (planName: string) => {
+  
+
+  const getContactLink = (planName: string) => {
     const slug = planName
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, "");
 
-    const currency = isIndia ? "INR" : "USD";
+    const currency =
+      market === "india"
+        ? "INR"
+        : market === "uk"
+          ? "GBP"
+          : "USD";
 
     return `/contact?plan=${encodeURIComponent(slug)}&market=${currency}`;
   };
 
   const getPrice = (plan: {
     indiaPrice: string;
+    ukPrice: string;
     internationalPrice: string;
-  }) =>
-    isIndia ? plan.indiaPrice : plan.internationalPrice;
+  }) => {
+    switch (market) {
+      case "india":
+        return plan.indiaPrice;
+
+      case "uk":
+        return plan.ukPrice;
+
+      case "international":
+        return plan.internationalPrice;
+    }
+  };
+
+
 
   return (
     <section
@@ -298,48 +331,76 @@ export default function Pricing() {
         </div>
 
         {/* Market Selector */}
+
         <div className="mb-16 flex flex-col items-center">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-gray-500">
+
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-gray-500">
             Select Your Market
           </p>
 
           <div
             role="group"
             aria-label="Select pricing market"
-            className="inline-flex rounded-full border border-white/15 bg-white/[0.045] p-1.5 backdrop-blur-xl"
+            className="inline-flex max-w-full flex-wrap justify-center gap-1 rounded-[24px] border border-white/15 bg-white/[0.045] p-1.5 backdrop-blur-xl sm:rounded-full"
           >
-            <button
-              type="button"
-              onClick={() => setMarket("india")}
-              aria-pressed={isIndia}
-              className={`rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300 sm:px-7 ${
-                isIndia
-                  ? "bg-yellow-500 text-black shadow-[0_5px_25px_rgba(234,179,8,0.2)]"
-                  : "text-gray-400 hover:text-white"
-              }`}
-            >
-              🇮🇳 India · INR
-            </button>
 
-            <button
-              type="button"
-              onClick={() => setMarket("international")}
-              aria-pressed={!isIndia}
-              className={`rounded-full px-5 py-3 text-sm font-semibold transition-all duration-300 sm:px-7 ${
-                !isIndia
-                  ? "bg-yellow-500 text-black shadow-[0_5px_25px_rgba(234,179,8,0.2)]"
-                  : "text-gray-400 hover:text-white"
-              }`}
-            >
-              🌍 Global · USD
-            </button>
+            {([
+              {
+                id: "india",
+                flag: "🇮🇳",
+                name: "India",
+                currency: "INR",
+              },
+              {
+                id: "uk",
+                flag: "🇬🇧",
+                name: "UK",
+                currency: "GBP",
+              },
+              {
+                id: "international",
+                flag: "🌍",
+                name: "Global",
+                currency: "USD",
+              },
+            ] as const).map((option) => (
+
+              <button
+                key={option.id}
+                type="button"
+                onClick={() => setMarket(option.id)}
+                aria-pressed={market === option.id}
+                className={`flex items-center justify-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition-all duration-300 sm:px-6 sm:text-sm ${
+                  market === option.id
+                    ? "bg-yellow-500 text-black shadow-[0_5px_25px_rgba(234,179,8,0.2)]"
+                    : "text-gray-400 hover:bg-white/5 hover:text-white"
+                }`}
+              >
+
+                <span>{option.flag}</span>
+
+                <span>{option.name}</span>
+
+                <span className="text-[10px] opacity-70">
+                  {option.currency}
+                </span>
+
+              </button>
+
+            ))}
+
           </div>
 
-          <p className="mt-4 max-w-lg text-center text-xs leading-6 text-gray-500">
-            Market-specific indicative pricing, not live currency
-            conversion. Final estimates depend on project scope.
+          <p className="mt-5 max-w-xl text-center text-xs leading-6 text-gray-500">
+            Independent market-specific pricing in INR,
+            GBP, and USD. All prices are indicative starting
+            estimates, with final commercial proposals
+            tailored to your business requirements.
           </p>
+
         </div>
+
+
 
         {/* Engineering Packages Heading */}
         <div className="mb-8 flex flex-col gap-3 md:flex-row md:items-end md:justify-between">

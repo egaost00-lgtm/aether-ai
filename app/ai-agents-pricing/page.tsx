@@ -1,6 +1,6 @@
-
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import {
@@ -15,89 +15,167 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 
+
+type Market = "india" | "uk" | "international";
+
 const plans = [
   {
     name: "WhatsApp AI Agent",
-    eyebrow: "CUSTOMER CONVERSATIONS",
+    slug: "whatsapp-ai-agent",
+    eyebrow: "INTELLIGENT CUSTOMER ACQUISITION",
     icon: MessageCircle,
-    setup: "₹25,000",
-    monthly: "₹7,500",
+
+    pricing: {
+      india: {
+        setup: "₹75,000",
+        monthly: "₹15,000",
+      },
+      uk: {
+        setup: "£1,500",
+        monthly: "£300",
+      },
+      international: {
+        setup: "$2,000",
+        monthly: "$400",
+      },
+    },
+
     description:
-      "Help customers get answers, discover products and submit enquiries through your WhatsApp business channel.",
+      "Turn unanswered customer enquiries into qualified business opportunities with an intelligent WhatsApp agent engineered around your business.",
+
     features: [
-      "AI-powered customer replies",
-      "Business knowledge and FAQs",
-      "Product and service enquiries",
-      "Lead capture workflows",
-      "Human handoff for complex queries",
+      "24/7 automated enquiry handling",
+      "AI-powered customer conversations",
+      "Business knowledge and FAQ integration",
+      "Intelligent lead qualification",
+      "Customer information and lead capture",
+      "Human handover and escalation",
       "Deployment and initial configuration",
+      "Agreed monthly optimization and support",
     ],
-    cta: "Build My WhatsApp Agent",
-    popular: false,
-  },
-  {
-  name: "Instagram + Lead Agent",
-eyebrow: "SOCIAL & LEAD AUTOMATION",
-icon: MessageCircle,
-    setup: "₹35,000",
-    monthly: "₹10,000",
-    description:
-      "Turn supported Instagram conversations and business enquiries into an organized lead workflow.",
-    features: [
-      "AI-assisted Instagram DM replies",
-      "Lead qualification workflows",
-      "Enquiry detail collection",
-      "Lead routing and notifications",
-      "Selected CRM or form integration",
-      "Human handoff and escalation",
-    ],
-    cta: "Automate My Leads",
+
+    cta: "Request a Proposal",
     popular: true,
   },
   {
-    name: "Full Business Automation",
-    eyebrow: "CONNECTED AI WORKFLOWS",
-    icon: Workflow,
-    setup: "₹75,000",
-    monthly: "₹15,000",
+    name: "Instagram + Lead Agent",
+    slug: "instagram-lead-agent",
+    eyebrow: "INTELLIGENT LEAD AUTOMATION",
+    icon: MessageCircle,
+
+    pricing: {
+      india: {
+        setup: "₹1,00,000",
+        monthly: "₹20,000",
+      },
+      uk: {
+        setup: "£2,000",
+        monthly: "£400",
+      },
+      international: {
+        setup: "$2,500",
+        monthly: "$550",
+      },
+    },
+
     description:
-      "Connect selected customer channels and business workflows to reduce repetitive manual work.",
+      "Transform supported social conversations into structured business opportunities with AI-assisted engagement and intelligent lead management.",
+
+    features: [
+      "AI-assisted Instagram conversations",
+      "Intelligent lead qualification",
+      "Customer enquiry collection",
+      "Lead routing and notifications",
+      "Selected CRM or form integration",
+      "Human handover and escalation",
+      "Workflow testing and configuration",
+      "Agreed monthly optimization and support",
+    ],
+
+    cta: "Request a Proposal",
+    popular: false,
+  },
+  {
+    name: "Full Business Automation",
+    slug: "full-business-automation",
+    eyebrow: "CONNECTED BUSINESS INTELLIGENCE",
+    icon: Workflow,
+
+    pricing: {
+      india: {
+        setup: "₹2,50,000",
+        monthly: "₹50,000",
+      },
+      uk: {
+        setup: "£5,000",
+        monthly: "£1,000",
+      },
+      international: {
+        setup: "$6,000",
+        monthly: "$1,250",
+      },
+    },
+
+    description:
+      "Engineer connected AI workflows that streamline customer engagement, business operations, lead management and repetitive processes.",
+
     features: [
       "Selected WhatsApp and Instagram workflows",
       "Website enquiry integration",
-      "Lead routing and follow-up workflows",
-      "Selected CRM or spreadsheet integration",
-      "Workflow activity reporting",
-      "Configuration and operational handover",
+      "Intelligent lead routing and follow-ups",
+      "Selected CRM and business API integration",
+      "Custom business automation workflows",
+      "Workflow activity and performance reporting",
+      "Access controls and human oversight",
+      "Deployment and operational handover",
+      "Agreed ongoing engineering support",
     ],
-    cta: "Discuss My Automation",
+
+    cta: "Discuss Business Automation",
     popular: false,
   },
 ];
+
+
 
 const benefits = [
   {
     icon: Bot,
-    title: "Useful AI",
+    title: "Intelligent Customer Engagement",
     description:
-      "Agents configured around your business information and defined tasks.",
+      "AI agents engineered around your business knowledge, customer requirements, and defined operational tasks.",
   },
   {
     icon: Workflow,
-    title: "Connected Workflows",
+    title: "Connected Business Workflows",
     description:
-      "Connect supported APIs and business tools according to project scope.",
+      "Integrate supported APIs, customer channels, CRM platforms, and business tools within the agreed project scope.",
   },
   {
     icon: ShieldCheck,
-    title: "Human Oversight",
+    title: "Human Oversight & Control",
     description:
-      "Define escalation paths, permissions and boundaries for automated actions.",
+      "Define permissions, escalation paths, and operational boundaries for responsible AI automation.",
   },
 ];
 
+
 export default function AIAgentsPricingPage() {
+  const [market, setMarket] = useState<Market>("india");
+
+  const currency =
+    market === "india"
+      ? "INR"
+      : market === "uk"
+        ? "GBP"
+        : "USD";
+
+  const getContactLink = (slug: string) => {
+    return `/contact?plan=${encodeURIComponent(slug)}&market=${currency}`;
+  };
+
   return (
+
     <main className="relative min-h-screen overflow-hidden bg-[#080808] text-white">
       {/* Background */}
       <div
@@ -223,6 +301,76 @@ export default function AIAgentsPricingPage() {
             </p>
           </div>
 
+{/* INTERNATIONAL MARKET SELECTOR */}
+
+<div className="mb-14 flex flex-col items-center">
+
+  <p className="mb-5 text-xs font-semibold uppercase tracking-[0.25em] text-yellow-400">
+    Select Your Market
+  </p>
+
+  <div
+    role="group"
+    aria-label="Select AI agent pricing market"
+    className="inline-flex max-w-full flex-wrap justify-center gap-1 rounded-[24px] border border-white/15 bg-white/[0.045] p-1.5 backdrop-blur-xl sm:rounded-full"
+  >
+
+    {([
+      {
+        id: "india",
+        flag: "🇮🇳",
+        name: "India",
+        currency: "INR",
+      },
+      {
+        id: "uk",
+        flag: "🇬🇧",
+        name: "UK",
+        currency: "GBP",
+      },
+      {
+        id: "international",
+        flag: "🌍",
+        name: "Global",
+        currency: "USD",
+      },
+    ] as const).map((option) => (
+
+      <button
+        key={option.id}
+        type="button"
+        onClick={() => setMarket(option.id)}
+        aria-pressed={market === option.id}
+        className={`flex items-center justify-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition-all duration-300 sm:px-6 sm:text-sm ${
+          market === option.id
+            ? "bg-yellow-500 text-black shadow-[0_5px_25px_rgba(234,179,8,0.2)]"
+            : "text-gray-400 hover:bg-white/5 hover:text-white"
+        }`}
+      >
+
+        <span>{option.flag}</span>
+
+        <span>{option.name}</span>
+
+        <span className="text-[10px] opacity-70">
+          {option.currency}
+        </span>
+
+      </button>
+
+    ))}
+
+  </div>
+
+  <p className="mt-5 max-w-xl text-center text-xs leading-6 text-gray-400">
+    Market-specific starting prices. One-time
+    implementation and ongoing monthly engineering
+    services, tailored to your business requirements.
+  </p>
+
+</div>
+
+
           <div className="grid items-stretch gap-6 lg:grid-cols-3">
             {plans.map((plan, index) => {
               const Icon = plan.icon;
@@ -242,7 +390,7 @@ export default function AIAgentsPricingPage() {
                 >
                   {plan.popular && (
                     <span className="absolute right-5 top-5 rounded-full bg-yellow-500 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-black">
-                      Popular
+                      Flagship
                     </span>
                   )}
 
@@ -268,7 +416,7 @@ export default function AIAgentsPricingPage() {
                     </p>
 
                     <p className="mt-2 text-4xl font-black text-yellow-400">
-                      {plan.setup}
+                      {plan.pricing[market].setup}
                     </p>
 
                     <p className="mt-5 text-xs uppercase tracking-wider text-gray-500">
@@ -276,7 +424,7 @@ export default function AIAgentsPricingPage() {
                     </p>
 
                     <p className="mt-2 text-2xl font-bold text-white">
-                      {plan.monthly}
+                      {plan.pricing[market].monthly}
                       <span className="ml-1 text-sm font-normal text-gray-500">
                         /month
                       </span>
@@ -304,7 +452,7 @@ export default function AIAgentsPricingPage() {
                   </div>
 
                   <Link
-                    href="/contact"
+  href={getContactLink(plan.slug)}
                     className={`mt-2 inline-flex items-center justify-center gap-2 rounded-full px-5 py-4 text-sm font-semibold transition ${
                       plan.popular
                         ? "bg-yellow-500 text-black hover:bg-yellow-400"

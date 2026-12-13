@@ -25,6 +25,19 @@ const indiaBudgetOptions = [
   "Custom / Enterprise",
 ];
 
+
+const ukBudgetOptions = [
+  "Not decided yet",
+  "Under £1,000",
+  "£1,000 – £2,500",
+  "£2,500 – £5,000",
+  "£5,000 – £10,000",
+  "£10,000 – £25,000",
+  "£25,000+",
+  "Custom / Enterprise",
+];
+
+
 const globalBudgetOptions = [
   "Not decided yet",
   "Under $1,000",
@@ -54,8 +67,14 @@ export default function ContactPage() {
   const [formData, setFormData] = useState(initialForm);
   const [selectedPlan, setSelectedPlan] = useState("");
   const [market, setMarket] = useState("");
-  const budgetOptions =
-    market === "USD" ? globalBudgetOptions : indiaBudgetOptions;
+  
+const budgetOptions =
+  market === "GBP"
+    ? ukBudgetOptions
+    : market === "USD"
+      ? globalBudgetOptions
+      : indiaBudgetOptions;
+
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -104,9 +123,15 @@ export default function ContactPage() {
       }));
     }
 
-    if (selectedMarket === "INR" || selectedMarket === "USD") {
-      setMarket(selectedMarket);
-    }
+   
+if (
+  selectedMarket === "INR" ||
+  selectedMarket === "GBP" ||
+  selectedMarket === "USD"
+) {
+  setMarket(selectedMarket);
+}
+
   }, []);
 
   function updateField(field: keyof typeof initialForm, value: string) {
@@ -268,7 +293,14 @@ export default function ContactPage() {
                 </p>
                 {market && (
                   <p className="mt-1 text-sm text-gray-400">
-                    Market: {market === "INR" ? "India" : "Global"}
+                   
+Market:{" "}
+{market === "INR"
+  ? "India · INR"
+  : market === "GBP"
+    ? "United Kingdom · GBP"
+    : "Global · USD"}
+
                   </p>
                 )}
               </div>
