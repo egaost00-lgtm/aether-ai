@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 
 import Navbar from "../components/layout/Navbar";
-import Hero from "../components/home/HeroFigma";
+import Hero from "../components/home/holiday/SeasonalHero";
 import Trusted from "../components/home/Trusted";
 import Services from "../components/home/Services";
 import Portfolio from "../components/home/Portfolio";

@@ -1,0 +1,56 @@
+@keyframes aether-star-breathe {
+  0%, 100% { opacity: .88; }
+  52% { opacity: 1; }
+}
+@keyframes aether-star-ring {
+  0% { opacity: .72; scale: .65; }
+  100% { opacity: 0; scale: 2.9; }
+}
+@keyframes aether-snow-drift {
+  to { transform: translate(-80px, 920px); }
+}
+@keyframes aether-shooting-star {
+  0%, 53% { opacity: 0; transform: translate(88px, -44px) rotate(-29deg) scaleX(.3); }
+  55% { opacity: .78; }
+  60%, 100% { opacity: 0; transform: translate(-240px, 130px) rotate(-29deg) scaleX(1); }
+}
+
+
+.aether-holiday { font-family: 'Manrope',system-ui,sans-serif; }
+.aether-holiday .holiday-display { font-family: 'Inter Tight','Manrope',system-ui,sans-serif; }
+.aether-holiday :focus-visible { outline: 2px solid #ffe6ac; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .aether-holiday * { animation: none !important; transition: none !important; }
+}
+
+/* Premium primary button contrast */
+.aether-holiday a[href="/contact"] {
+  background-color: #ffffff !important;
+  color: #02050b !important;
+  -webkit-text-fill-color: #02050b !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+  box-shadow: 0 4px 20px rgba(160, 215, 255, 0.12);
+}
+
+.aether-holiday a[href="/contact"]:hover {
+  background-color: #ffe6ac !important;
+}
+
+/* Mobile Christmas tree spacing */
+@media (max-width: 1023px) {
+  .aether-holiday [data-renderer] {
+    margin-top: 32px;
+  }
+}
+
+/* Protect buttons on smaller phones */
+@media (max-width: 380px) {
+  .aether-holiday a[href="/contact"],
+  .aether-holiday a[href="/portfolio"] {
+    font-size: 13px;
+    padding-inline: 14px;
+    gap: 8px;
+  }
+}
+
