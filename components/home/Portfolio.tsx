@@ -2,275 +2,220 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Code2 } from "lucide-react";
 
-const projects = [
-  {
-    title: "Aether AI Council",
-    category: "Multi-Agent AI Intelligence",
-    description:
-      "An advanced multi-agent AI intelligence platform where five specialized AI agents collaborate, debate, research, and solve complex problems through collective intelligence and real-time reasoning.",
-    image: "/aether-ai-council.png",
-    status: "Live",
-    statusStyle: "bg-green-500/15 text-green-400 border-green-500/20",
-    tags: ["Next.js", "Agentic AI", "Groq", "GPT-OSS 120B"],
-    demo: "https://ai.aetheraisolutions.in",
-    github: null,
-  },
+type Project = {
+  title: string;
+  category: string;
+  description: string;
+  image: string;
+  status: "Live" | "Completed" | "In Development";
+  tags: string[];
+  productUrl?: string;
+  github?: string;
+};
+
+const flagship: Project = {
+  title: "Aether AI Council",
+  category: "Multi-agent AI",
+  description:
+    "Ask one question and follow five AI agents as they research the problem, challenge each other’s assumptions and work towards a shared answer.",
+  image: "/aether-ai-council.png",
+  status: "Live",
+  tags: ["Next.js", "Agentic AI", "Groq", "GPT-OSS 120B"],
+  productUrl: "https://ai.aetheraisolutions.in",
+};
+
+const projects: Project[] = [
   {
     title: "StreamFlix AI",
-    category: "AI-Powered Digital Product",
-    description:
-      "A premium AI-powered entertainment platform combining intelligent movie discovery, generative AI experiences, modern product design, and a responsive web application.",
+    category: "Entertainment",
+    description: "Discover movies with AI recommendations and explore titles in a catalogue that adapts to your screen.",
     image: "/streamflix.png",
     status: "Live",
-    statusStyle: "bg-green-500/15 text-green-400 border-green-500/20",
     tags: ["Next.js", "Tailwind", "AI"],
-    demo: "https://streamflix.aetheraisolutions.in",
+    productUrl: "https://streamflix.aetheraisolutions.in",
     github: "https://github.com/egaost00-lgtm/streamflix-ai",
   },
-    {
+  {
+    title: "ExamAI",
+    category: "Education",
+    description: "Prepare for competitive exams with practice questions, mock tests.",
+    image: "/examai.png",
+    status: "Live",
+    tags: ["Next.js", "AI", "Education"],
+    productUrl: "https://exam-ai-amber.vercel.app/",
+  },
+  {
+    title: "The Pulse",
+    category: "News & media",
+    description: "Follow breaking stories through curated headlines, live broadcasts and real-time news updates in one place.",
+    image: "/the-pulse.png",
+    status: "Live",
+    tags: ["Next.js", "News API", "YouTube API"],
+    productUrl: "https://the-pulse-olive.vercel.app",
+  },
+  {
     title: "BharatPlay",
-    category: "AI-Powered Entertainment Platform",
-    description:
-      "An AI-powered entertainment platform built to deliver a modern digital viewing experience with intelligent content, responsive design, and production-ready cloud deployment on AWS.",
+    category: "Entertainment",
+    description: "A viewing platform with AI-assisted content discovery, a responsive interface and deployment on AWS Amplify.",
     image: "/bharatplay.png",
     status: "Live",
-    statusStyle: "bg-green-500/15 text-green-400 border-green-500/20",
     tags: ["Next.js", "AI", "AWS Amplify"],
-    demo: "https://bharatplay.aetheraisolutions.in",
+    productUrl: "https://bharatplay.aetheraisolutions.in",
     github: "https://github.com/egaost00-lgtm/bharatplay",
   },
   {
-  title: "ExamAI",
-  category: "AI-Powered Exam Preparation Platform",
-  description:
-    "An intelligent exam preparation platform designed to help students prepare for competitive exams through practice questions, mock tests, structured learning, and performance improvement.",
-  image: "/examai.png",
-  status: "Live",
-  statusStyle:
-    "bg-green-500/15 text-green-400 border-green-500/20",
-  tags: ["Next.js", "AI", "Education"],
-  demo: "https://exam-ai-amber.vercel.app/",
-  github: null,
-},
-  {
-    title: "The Pulse",
-    category: "Digital News & Media Platform",
-    description:
-      "A modern digital news platform delivering breaking news, live news coverage, curated headlines, and real-time updates through a premium newspaper-style experience.",
-    image: "/the-pulse.png",
-    status: "Live",
-    statusStyle:
-      "bg-green-500/15 text-green-400 border-green-500/20",
-    tags: ["Next.js", "News API", "YouTube API"],
-    demo: "https://the-pulse-olive.vercel.app",
-    github: null,
+    title: "AURACARE",
+    category: "Healthcare",
+    description: "A patient interface for getting help with appointments and preparing for consultations.",
+    image: "/auracare.png",
+    status: "Completed",
+    tags: ["Next.js", "AI", "Healthcare"],
+    github: "https://github.com/egaost00-lgtm/auracare",
   },
-
-{
-  title: "AURACARE",
-  category: "AI-Powered Healthcare Platform",
-  description:
-    "An AI-powered healthcare platform designed to simplify patient consultations, appointment assistance, healthcare guidance, and digital patient experiences through a modern responsive interface.",
-  image: "/auracare.png",
-  status: "Completed",
-  statusStyle: "bg-green-500/15 text-green-400 border-green-500/20",
-  tags: ["Next.js", "AI", "Healthcare"],
-  demo: null,
-  github: "https://github.com/egaost00-lgtm/auracare",
-},
-
   {
     title: "AI Marketing Studio",
-    category: "AI SaaS & Automation",
-    description:
-      "An AI-powered marketing platform concept designed to help businesses create advertisements, social campaigns, commercial content, and premium brand assets faster.",
+    category: "Marketing automation",
+    description: "A product concept for marketing teams to create ads, social campaigns and branded content with AI.",
     image: "/marketing.jpg",
     status: "In Development",
-    statusStyle: "bg-yellow-500/15 text-yellow-400 border-yellow-500/20",
     tags: ["AI", "SaaS", "Automation"],
-    demo: null,
     github: "https://github.com/egaost00-lgtm/aether-ai",
   },
-    {
+  {
     title: "Network Security Assessment",
-    category: "Cybersecurity • Network Assessment",
-    description:
-      "An end-to-end network security assessment performed in an authorized lab environment, covering reconnaissance, service enumeration, traffic analysis, security findings, and remediation recommendations.",
+    category: "Cybersecurity",
+    description: "An authorised lab assessment documenting network traffic, security findings and recommended fixes.",
     image: "/network-security.png",
     status: "Completed",
-    statusStyle: "bg-green-500/15 text-green-400 border-green-500/20",
     tags: ["Kali Linux", "Nmap", "Wireshark"],
-    demo: null,
-    github:
-      "https://github.com/egaost00-lgtm/network-security-assessment",
+    github: "https://github.com/egaost00-lgtm/network-security-assessment",
   },
 ];
 
+const statusStyle = {
+  Live: "border-emerald-300/20 bg-emerald-400/10 text-emerald-300",
+  Completed: "border-white/15 bg-white/5 text-gray-200",
+  "In Development": "border-amber-300/20 bg-amber-400/10 text-amber-200",
+};
+
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300";
+const glass = "rounded-[30px] border border-white/[0.14] bg-white/[0.055] shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl";
+const button = "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition-colors " + focus;
+const primary = button + " bg-amber-300 text-black hover:bg-amber-200";
+const secondary = button + " border border-white/20 bg-white/5 text-white hover:border-amber-200/60 hover:text-amber-200";
+
+function ProjectCard({ project, featured = false }: { project: Project; featured?: boolean }) {
+  const { title, category, description, image, status, tags, productUrl, github } = project;
+  return (
+    <article
+      className={`${glass} group relative isolate overflow-hidden transition-colors duration-300 hover:border-amber-200/40 hover:bg-white/[0.075] focus-within:border-amber-200/50 ${
+        featured ? "grid items-center lg:grid-cols-[1.15fr_1fr]" : "flex h-full flex-col"
+      }`}
+    >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-amber-300/[0.07] via-transparent to-emerald-200/[0.035]" />
+      <div className={featured ? "p-4 pb-0 sm:p-7 sm:pb-0 lg:p-8 lg:pr-0" : "p-4 pb-0"}>
+        <div className="relative aspect-video overflow-hidden rounded-2xl border border-white/10 bg-[#08090b] shadow-xl">
+          <Image
+            src={image}
+            alt={title + " preview"}
+            fill
+            sizes={featured
+              ? "(min-width: 1280px) 630px, (min-width: 1024px) 50vw, 95vw"
+              : "(min-width: 1280px) 365px, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, 94vw"}
+            className="object-contain motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-[1.025]"
+          />
+        </div>
+      </div>
+
+      <div className={`flex flex-1 flex-col p-6 ${featured ? "sm:p-9 lg:p-12" : "sm:p-7"}`}>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-medium tracking-wide text-amber-200">
+            {featured ? "Flagship product · " : ""}{category}
+          </span>
+          <span className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium ${statusStyle[status]}`}>
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
+            {status}
+          </span>
+        </div>
+        <h3 className={`font-bold tracking-tight ${featured ? "text-3xl sm:text-5xl" : "text-2xl"}`}>{title}</h3>
+        <p className="mt-4 grow leading-7 text-gray-300">{description}</p>
+        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies and topics">
+          {tags.map(tag => (
+            <li key={tag} className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-gray-300">{tag}</li>
+          ))}
+        </ul>
+        <div className="mt-7 flex flex-wrap items-center gap-3">
+          {productUrl && (
+            <a href={productUrl} target="_blank" rel="noopener noreferrer" className={primary}>
+              {featured ? "Open Aether AI Council" : "Open product"}
+              <span className="sr-only">{featured ? "" : " for " + title} (opens in a new tab)</span>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+          )}
+          {github && (
+            <a href={github} target="_blank" rel="noopener noreferrer" className={secondary}>
+              <Code2 size={17} aria-hidden="true" /> GitHub
+              <span className="sr-only"> for {title} (opens in a new tab)</span>
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function ProjectGrid({ items }: { items: Project[] }) {
+  return (
+    <div className={`grid gap-6 md:grid-cols-2 ${items.length === 3 ? "lg:grid-cols-3" : ""}`}>
+      {items.map(project => <ProjectCard key={project.title} project={project} />)}
+    </div>
+  );
+}
+
 export default function Portfolio() {
   return (
-    <section
-      id="portfolio"
-      className="relative overflow-hidden bg-[#050505] py-32 text-white"
-    >
-      {/* Background Glow */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellow-500/[0.035] blur-[180px]" />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
-
-        {/* Heading */}
-        <div className="mx-auto mb-20 max-w-4xl text-center">
-
-          <p className="mb-4 text-sm uppercase tracking-[0.35em] text-yellow-400">
-            Selected Work
-          </p>
-
-          <h2 className="text-5xl font-black tracking-tight md:text-7xl">
-            Built to impress.
-            <br />
-            <span className="text-yellow-400">
+    <section id="portfolio" aria-labelledby="portfolio-heading" className="relative isolate scroll-mt-28 overflow-hidden bg-[#050505] py-20 text-white sm:py-28">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_30%_25%,rgba(251,191,36,0.06),transparent_50%)]" />
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
+        <div className="mx-auto mb-12 max-w-4xl text-center sm:mb-16">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.32em] text-amber-300">Selected work</p>
+          <h2 id="portfolio-heading" className="text-4xl font-black tracking-tight sm:text-5xl lg:text-7xl">
+            Built to impress.<br />
+            <span className="bg-gradient-to-r from-amber-300 via-amber-100 to-white bg-clip-text text-transparent">
               Engineered to perform.
             </span>
           </h2>
-
-          <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-gray-400">
-            Explore AI-powered products, intelligent systems, and premium
-            digital experiences built by Aether AI Solutions.
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-300 sm:text-lg">
+            Explore our live products, from a council of five AI agents to tools for learning, entertainment and news.
           </p>
-
         </div>
 
-        {/* Projects */}
-        <div className="grid gap-8 lg:grid-cols-3">
-
-          {projects.map((project) => (
-            <article
-              key={project.title}
-              className="group overflow-hidden rounded-[32px] border border-white/10 bg-white/[0.035] transition-all duration-500 hover:-translate-y-2 hover:border-yellow-500/30 hover:bg-white/[0.055]"
-            >
-
-              {/* Image */}
-              <div className="relative h-72 overflow-hidden bg-[#0B0B0B]">
-
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  className="object-contain p-2 transition duration-700 group-hover:scale-105"
-                />
-
-                {/* Image Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-70" />
-
-                {/* Category */}
-                <div className="absolute left-5 top-5 rounded-full border border-white/10 bg-black/50 px-4 py-2 text-xs font-medium text-gray-200 backdrop-blur-md">
-                  {project.category}
-                </div>
-
-                {/* Status */}
-                <div
-                  className={`absolute right-5 top-5 rounded-full border px-3 py-1.5 text-xs font-semibold backdrop-blur-md ${project.statusStyle}`}
-                >
-                  <span className="mr-1.5">●</span>
-                  {project.status}
-                </div>
-
-              </div>
-
-              {/* Content */}
-              <div className="p-8">
-
-                <div className="flex items-start justify-between gap-4">
-
-                  <h3 className="text-2xl font-bold tracking-tight">
-                    {project.title}
-                  </h3>
-
-                  <ArrowUpRight
-                    size={22}
-                    className="shrink-0 text-gray-500 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-yellow-400"
-                  />
-
-                </div>
-
-                <p className="mt-4 min-h-[112px] leading-7 text-gray-400">
-                  {project.description}
-                </p>
-
-                {/* Tags */}
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-gray-400 transition group-hover:border-yellow-500/20 group-hover:text-gray-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Buttons */}
-                <div className="mt-8 flex gap-3">
-
-                  {project.demo ? (
-                    <Link
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-yellow-500 px-5 py-3 font-semibold text-black transition-all duration-300 hover:scale-[1.03] hover:bg-yellow-400"
-                    >
-                      Live 
-                      <ArrowUpRight size={17} />
-                    </Link>
-                  ) : (
-                    <div className="flex-1 rounded-full border border-yellow-500/20 bg-yellow-500/10 px-5 py-3 text-center text-sm font-semibold text-yellow-400">
-                      Coming Soon
-                    </div>
-                  )}
-
-                  {project.github && (
-                    <Link
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-5 py-3 font-medium text-white transition-all duration-300 hover:border-yellow-500/50 hover:text-yellow-400"
-                    >
-                      <Code2 size={17} />
-                      GitHub
-                    </Link>
-                  )}
-
-                </div>
-
-              </div>
-
-            </article>
-          ))}
-
+        <ProjectCard project={flagship} featured />
+        <div className="mt-6">
+          <ProjectGrid items={projects.slice(0, 3)} />
         </div>
 
-        {/* Bottom CTA */}
-        <div className="mt-20 flex flex-col items-center justify-between gap-6 rounded-[30px] border border-white/10 bg-white/[0.035] p-8 md:flex-row md:px-10">
-
-          <div>
-            <p className="text-2xl font-bold">
-              Have an idea worth building?
-            </p>
-
-            <p className="mt-2 text-gray-400">
-              Let's turn your idea into a powerful digital product.
-            </p>
+        <details className="group mt-8">
+          <summary className={`mx-auto flex min-h-12 w-fit cursor-pointer list-none items-center gap-3 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold hover:bg-white/10 [&::-webkit-details-marker]:hidden ${focus}`}>
+            <span className="group-open:hidden">Show {projects.length - 3} more projects</span>
+            <span className="hidden group-open:inline">Show fewer projects</span>
+            <span aria-hidden="true" className="text-xl leading-none text-amber-200 group-open:rotate-45">+</span>
+          </summary>
+          <div className="mt-8">
+            <ProjectGrid items={projects.slice(3)} />
           </div>
+        </details>
 
-          <Link
-            href="/portfolio"
-            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-yellow-500 px-8 py-4 font-semibold text-black transition-all duration-300 hover:scale-105 hover:bg-yellow-400"
-          >
-            Explore Our Work
-            <ArrowUpRight size={18} />
-          </Link>
-
+        <div className={`${glass} mt-14 flex flex-col items-start justify-between gap-6 p-7 md:flex-row md:items-center md:p-10`}>
+          <div>
+            <h3 className="text-2xl font-bold tracking-tight">Have a project in mind?</h3>
+            <p className="mt-2 text-gray-300">Tell us who it’s for and what you want them to be able to do.</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Link href="/portfolio" className={secondary}>Full portfolio</Link>
+            <Link href="/contact" className={primary}>Start a project <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          </div>
         </div>
-
       </div>
     </section>
   );

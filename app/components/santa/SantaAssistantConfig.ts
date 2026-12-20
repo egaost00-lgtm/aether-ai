@@ -13,7 +13,7 @@ export type SantaConfig = {
 }
 
 export const defaults: SantaConfig = {
-  
+  // modelUrl: '/aether-walking-santa.glb',
   posterUrl: '/santa-preview.webp',
   avatarUrl: '/santa-avatar.webp',
   stride: 0.95,

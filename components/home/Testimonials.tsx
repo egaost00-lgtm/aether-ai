@@ -1,8 +1,16 @@
-"use client";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-import { motion } from "framer-motion";
+type Testimonial = {
+  name: string;
+  company: string;
+  initials: string;
+  review: string;
+  rating?: 1 | 2 | 3 | 4 | 5;
+};
 
-const testimonials = [
+// Only include feedback approved for publication. Add rating only when supplied.
+const testimonials: Testimonial[] = [
   {
     name: "Rahul Sharma",
     company: "Startup Founder",
@@ -27,127 +35,88 @@ const testimonials = [
 ];
 
 export default function Testimonials() {
+  if (!testimonials.length) return null;
+
   return (
     <section
       id="testimonials"
-      className="relative overflow-hidden py-32"
+      aria-labelledby="testimonials-heading"
+      className="relative isolate scroll-mt-28 overflow-hidden bg-[#050505] py-16 text-white sm:py-20 lg:py-24"
     >
-      {/* Background Glow */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[550px] w-[550px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellow-500/[0.04] blur-[160px]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.055),transparent_70%)]"
+      />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
-
-        {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mb-20 text-center"
-        >
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-yellow-400">
-            Client Experiences
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
+        <div className="mx-auto mb-10 max-w-4xl text-center sm:mb-14">
+          <p className="mb-4 flex items-center justify-center gap-4 text-xs font-semibold uppercase tracking-[0.26em] text-amber-300">
+            <span aria-hidden="true" className="h-px w-8 bg-amber-300/50" />
+            Client experiences
+            <span aria-hidden="true" className="h-px w-8 bg-amber-300/50" />
           </p>
-
-          <h2 className="text-5xl font-black tracking-tight text-white md:text-6xl">
-            Built With Trust.
-            <br />
-            <span className="text-yellow-400">
-              Backed By Results.
+          <h2
+            id="testimonials-heading"
+            className="text-balance text-4xl font-black tracking-tight sm:text-5xl lg:text-6xl"
+          >
+            Working with Aether,{" "}
+            <span className="inline-block bg-gradient-to-r from-amber-300 via-amber-100 to-white bg-clip-text text-transparent">
+              in their words.
             </span>
           </h2>
-
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-400">
-            We believe great digital products are built through
-            collaboration, communication, and attention to detail.
-          </p>
-        </motion.div>
-
-        {/* Testimonials */}
-        <div className="grid gap-6 lg:grid-cols-3">
-
-          {testimonials.map((item, index) => (
-            <motion.article
-              key={item.name}
-              initial={{ opacity: 0, y: 45 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.12,
-              }}
-              whileHover={{ y: -10 }}
-              className="group relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.035] p-8 backdrop-blur-xl transition-all duration-500 hover:border-yellow-500/40 hover:bg-white/[0.06] hover:shadow-[0_20px_60px_rgba(234,179,8,0.14)]"
-            >
-
-              {/* Hover Glow */}
-              <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-yellow-500/10 opacity-0 blur-3xl transition duration-500 group-hover:opacity-100" />
-
-              {/* Quote */}
-              <div className="relative flex items-start justify-between">
-
-                <span className="text-6xl font-black leading-none text-yellow-500/30">
-                  “
-                </span>
-
-                <div className="rounded-full border border-yellow-500/20 bg-yellow-500/10 px-3 py-1 text-xs font-semibold text-yellow-400">
-                  5.0 ★
-                </div>
-
-              </div>
-
-              {/* Review */}
-              <p className="relative mt-4 text-[15px] leading-8 text-gray-300">
-                {item.review}
-              </p>
-
-              {/* Divider */}
-              <div className="my-8 h-px bg-white/10" />
-
-              {/* Client */}
-              <div className="relative flex items-center gap-4">
-
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-yellow-500/30 bg-yellow-500/10 text-sm font-bold text-yellow-400 transition duration-500 group-hover:bg-yellow-500 group-hover:text-black">
-                  {item.initials}
-                </div>
-
-                <div>
-                  <h3 className="font-semibold text-white">
-                    {item.name}
-                  </h3>
-
-                  <p className="mt-1 text-sm text-gray-500">
-                    {item.company}
-                  </p>
-                </div>
-
-              </div>
-
-              {/* Bottom Accent */}
-              <div className="relative mt-7 h-px w-10 bg-yellow-500 transition-all duration-500 group-hover:w-full" />
-
-            </motion.article>
-          ))}
-
         </div>
 
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mt-16 text-center"
-        >
-          <p className="text-sm uppercase tracking-[0.25em] text-gray-500">
-            Your project could be next
-          </p>
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          {testimonials.map(({ name, company, initials, review, rating }) => (
+            <figure
+              key={name}
+              className="group relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-[30px] border border-white/[0.14] bg-white/[0.055] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl transition-colors duration-300 hover:border-amber-200/40 hover:bg-white/[0.075] motion-safe:transition-[transform,background-color,border-color] motion-safe:hover:-translate-y-1 sm:p-8"
+            >
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-amber-200/[0.08] via-transparent to-emerald-100/[0.03]"
+              />
 
-          <p className="mt-3 text-lg text-gray-300">
-            Let's build something exceptional together.
-          </p>
-        </motion.div>
+              <div className="mb-5 flex h-10 items-center gap-4">
+                <span aria-hidden="true" className="h-10 font-serif text-7xl leading-none text-amber-200">
+                  &ldquo;
+                </span>
+                <span aria-hidden="true" className="h-px grow bg-gradient-to-r from-amber-200/40 to-transparent" />
+                {rating !== undefined && (
+                  <span className="rounded-full border border-amber-200/20 bg-amber-200/10 px-3 py-1 text-sm font-semibold text-amber-200">
+                    <span aria-hidden="true">{"★".repeat(rating)}</span>
+                    <span className="sr-only">{rating} out of 5 stars</span>
+                  </span>
+                )}
+              </div>
 
+              <blockquote className="mb-8 grow text-base leading-8 text-gray-200 sm:text-lg lg:text-base xl:text-lg">
+                <p>{review}</p>
+              </blockquote>
+
+              <figcaption className="relative flex items-center gap-4 border-t border-white/10 pt-6">
+                <span aria-hidden="true" className="absolute -top-px left-0 h-px w-12 bg-gradient-to-r from-amber-300 to-amber-100/50 motion-safe:transition-[width] motion-safe:duration-500 group-hover:w-full" />
+                <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-amber-200/25 bg-amber-200/10 text-sm font-bold text-amber-200">
+                  {initials}
+                </span>
+                <span>
+                  <span className="block font-semibold text-white">{name}</span>
+                  <span className="mt-1 block text-sm text-gray-300">{company}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <div className="mt-10 text-center">
+          <Link
+            href="/contact"
+            className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-amber-300 px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
+          >
+            Discuss your project
+            <ArrowRight size={18} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+          </Link>
+        </div>
       </div>
     </section>
   );

@@ -36,3 +36,37 @@ body {
 .gold-gradient {
   background: linear-gradient(90deg, #D4AF37, #F5D76E);
 }
+@keyframes aetherTechScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.aether-tech-track {
+  animation: aetherTechScroll 35s linear infinite;
+}
+
+.aether-tech-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aether-tech-track {
+    animation: none;
+    width: 100%;
+  }
+
+  .aether-tech-track > div {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .aether-tech-track > div:nth-child(2) {
+    display: none;
+  }
+}

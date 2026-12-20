@@ -1,344 +1,206 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight, CheckCircle2, Mail, Sparkles } from "lucide-react";
-import { motion } from "framer-motion";
+import { useId, useRef, useState, type FormEvent } from "react";
+import { ArrowRight, CheckCircle2, Mail } from "lucide-react";
+
+const emailAddress = "hello@aetheraisolutions.in";
+
+// Keep the submitted values in sync with /api/contact.
+const services = [
+  ["Website Development", "Websites & web applications"],
+  ["AI Application & AI Agent", "AI applications & agents"],
+  ["SaaS Product Development", "SaaS product development"],
+  ["Business Automation", "Business automation"],
+  ["Data Analytics & Business Intelligence", "Data analytics & business intelligence"],
+  ["UI / UX Design", "UI/UX design"],
+  ["Other", "Other / I’m not sure yet"],
+] as const;
+
+const fieldStyle =
+  "block min-h-12 w-full min-w-0 rounded-2xl border border-white/20 bg-black/30 px-4 py-3 text-base text-white outline-none transition-colors placeholder:text-gray-400 hover:border-white/30 focus:border-amber-200 focus:ring-2 focus:ring-amber-200/25 disabled:opacity-70";
+const labelStyle = "mb-2 block text-sm font-medium text-gray-200";
+const linkStyle =
+  "rounded-sm text-amber-200 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300";
 
 export default function Contact() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    company: "",
-    service: "",
-    message: "",
-  });
+  const id = useId();
+  const pending = useRef(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const loading = status === "sending";
 
-  const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState<"success" | "error" | null>(null);
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending.current) return;
 
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const read = (key: string) => String(data.get(key) ?? "").trim();
+    const payload = {
+      name: read("name"),
+      email: read("email"),
+      company: read("company"),
+      service: read("service"),
+      message: read("message"),
+    };
 
-    setLoading(true);
-    setStatus(null);
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(form),
-      });
-
-      if (!res.ok) {
-        throw new Error("Something went wrong");
+    // Native required validation accepts spaces in text fields.
+    for (const key of ["name", "message"] as const) {
+      if (!payload[key]) {
+        const field = form.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+          '[name="' + key + '"]'
+        );
+        if (field) {
+          field.setCustomValidity(key === "name" ? "Enter your name." : "Tell us a little about your project.");
+          field.reportValidity();
+        }
+        return;
       }
+    }
 
-      setStatus("success");
-
-      setForm({
-        name: "",
-        email: "",
-        company: "",
-        service: "",
-        message: "",
+    pending.current = true;
+    setStatus("sending");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
       });
-    } catch (error) {
-      console.error(error);
+      if (!response.ok) {
+        setStatus("error");
+        return;
+      }
+      form.reset();
+      setStatus("success");
+    } catch {
       setStatus("error");
     } finally {
-      setLoading(false);
+      pending.current = false;
     }
   }
 
   return (
     <section
       id="contact"
-      className="relative overflow-hidden py-32"
+      aria-labelledby={id + "-title"}
+      className="relative isolate scroll-mt-28 overflow-hidden bg-[#050505] py-16 text-white sm:py-20 lg:py-28"
     >
-      {/* Background Glow */}
-      <div className="absolute left-1/2 top-1/2 -z-10 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellow-500/5 blur-[180px]" />
-
-      <div className="mx-auto max-w-6xl px-6">
-
-        {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16 text-center"
-        >
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-yellow-500/20 bg-yellow-500/10 px-5 py-2 text-sm uppercase tracking-[0.25em] text-yellow-400">
-            <Sparkles size={15} />
-            Start a Project
-          </div>
-
-          <h2 className="text-5xl font-black tracking-tight text-white md:text-6xl">
-            Let's build something
-            <br />
-            <span className="text-yellow-400">exceptional.</span>
-          </h2>
-
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-400">
-            Have an idea, business, or digital product in mind?
-            Tell us what you're building and let's turn your vision
-            into reality.
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_40%,rgba(251,191,36,0.075),transparent_65%)]"
+      />
+      <div className="mx-auto grid max-w-7xl items-center gap-9 px-5 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
+        <div>
+          <p className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.26em] text-amber-300">
+            <span aria-hidden="true" className="h-px w-9 bg-amber-300/50" />
+            Start a project
           </p>
-        </motion.div>
-
-        {/* Main Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="relative overflow-hidden rounded-[40px] border border-white/10 bg-white/[0.04] p-6 shadow-2xl backdrop-blur-2xl sm:p-10 md:p-14"
-        >
-
-          {/* Top Glow */}
-          <div className="absolute left-1/2 top-0 h-px w-1/2 -translate-x-1/2 bg-gradient-to-r from-transparent via-yellow-400 to-transparent" />
-
-          {/* Success */}
-          {status === "success" && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="mb-10 flex items-start gap-4 rounded-2xl border border-green-500/30 bg-green-500/10 p-6"
-            >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-500/20 text-green-400">
-                <CheckCircle2 size={22} />
-              </div>
-
-              <div>
-                <h3 className="text-lg font-bold text-green-400">
-                  Message sent successfully
-                </h3>
-
-                <p className="mt-1 text-sm leading-6 text-gray-400">
-                  Thank you for reaching out to Aether AI Solutions.
-                  Our team will review your project and get back to you
-                  within 24 hours.
-                </p>
-              </div>
-            </motion.div>
-          )}
-
-          {/* Error */}
-          {status === "error" && (
-            <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mb-10 rounded-2xl border border-red-500/30 bg-red-500/10 p-6"
-            >
-              <h3 className="font-semibold text-red-400">
-                Something went wrong
-              </h3>
-
-              <p className="mt-1 text-sm text-gray-400">
-                We couldn't send your message. Please try again.
-              </p>
-            </motion.div>
-          )}
-
-          {/* Form Header */}
-          <div className="mb-10">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-yellow-500 text-black">
-                <Mail size={20} />
-              </div>
-
-              <div>
-                <h3 className="text-2xl font-bold text-white">
-                  Start Your Project
-                </h3>
-
-                <p className="text-sm text-gray-500">
-                  Tell us what you're building.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Form */}
-          <form
-            onSubmit={handleSubmit}
-            className="space-y-6"
-          >
-
-            {/* Name + Email */}
-            <div className="grid gap-6 md:grid-cols-2">
-
-              <div>
-                <label className="mb-2 block text-sm font-medium text-gray-300">
-                  Your Name
-                </label>
-
-                <input
-                  type="text"
-                  placeholder="John Doe"
-                  value={form.name}
-                  onChange={(e) =>
-                    setForm({
-                      ...form,
-                      name: e.target.value,
-                    })
-                  }
-                  className="w-full rounded-2xl border border-white/10 bg-black/30 px-5 py-4 text-white placeholder:text-gray-600 outline-none transition-all duration-300 focus:border-yellow-500/60 focus:bg-black/50 focus:ring-1 focus:ring-yellow-500/30"
-                  required
-                />
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm font-medium text-gray-300">
-                  Email Address
-                </label>
-
-                <input
-                  type="email"
-                  placeholder="you@company.com"
-                  value={form.email}
-                  onChange={(e) =>
-                    setForm({
-                      ...form,
-                      email: e.target.value,
-                    })
-                  }
-                  className="w-full rounded-2xl border border-white/10 bg-black/30 px-5 py-4 text-white placeholder:text-gray-600 outline-none transition-all duration-300 focus:border-yellow-500/60 focus:bg-black/50 focus:ring-1 focus:ring-yellow-500/30"
-                  required
-                />
-              </div>
-
-            </div>
-
-            {/* Company + Service */}
-            <div className="grid gap-6 md:grid-cols-2">
-
-              <div>
-                <label className="mb-2 block text-sm font-medium text-gray-300">
-                  Company Name
-                  <span className="ml-2 text-xs text-gray-600">
-                    Optional
-                  </span>
-                </label>
-
-                <input
-                  type="text"
-                  placeholder="Your Company"
-                  value={form.company}
-                  onChange={(e) =>
-                    setForm({
-                      ...form,
-                      company: e.target.value,
-                    })
-                  }
-                  className="w-full rounded-2xl border border-white/10 bg-black/30 px-5 py-4 text-white placeholder:text-gray-600 outline-none transition-all duration-300 focus:border-yellow-500/60 focus:bg-black/50 focus:ring-1 focus:ring-yellow-500/30"
-                />
-              </div>
-
-              <div>
-                <label className="mb-2 block text-sm font-medium text-gray-300">
-                  What do you need?
-                </label>
-
-               <select
-  value={form.service}
-  onChange={(e) =>
-    setForm({
-      ...form,
-      service: e.target.value,
-    })
-  }
-  className="w-full rounded-2xl border border-white/10 bg-black/30 px-5 py-4 text-white outline-none transition-all duration-300 focus:border-yellow-500/60 focus:bg-black/50 focus:ring-1 focus:ring-yellow-500/30"
-  required
->
-  <option value="" className="bg-black">
-    Select a service
-  </option>
-  <option value="Website Development" className="bg-black">
-    Website & Web Application
-  </option>
-  <option value="AI Application & AI Agent" className="bg-black">
-    AI Applications & AI Agents
-  </option>
-  <option value="SaaS Product Development" className="bg-black">
-    SaaS Product Development
-  </option>
-  <option value="Business Automation" className="bg-black">
-    Business Automation
-  </option>
-  <option value="Data Analytics & Business Intelligence" className="bg-black">
-    Data Analytics & Business Intelligence
-  </option>
-  <option value="UI / UX Design" className="bg-black">
-    UI/UX Design
-  </option>
-  <option value="Other" className="bg-black">
-    Other
-  </option>
-</select>
-              </div>
-
-            </div>
-
-            {/* Message */}
-            <div>
-              <label className="mb-2 block text-sm font-medium text-gray-300">
-                Tell us about your project
-              </label>
-
-              <textarea
-                rows={7}
-                placeholder="Tell us about your idea, goals, features, timeline, or anything else that would help us understand your project..."
-                value={form.message}
-                onChange={(e) =>
-                  setForm({
-                    ...form,
-                    message: e.target.value,
-                  })
-                }
-                className="w-full resize-none rounded-2xl border border-white/10 bg-black/30 px-5 py-4 text-white placeholder:text-gray-600 outline-none transition-all duration-300 focus:border-yellow-500/60 focus:bg-black/50 focus:ring-1 focus:ring-yellow-500/30"
-                required
-              />
-            </div>
-
-            {/* Submit */}
-            <button
-              type="submit"
-              disabled={loading}
-              className="group flex w-full items-center justify-center gap-3 rounded-full bg-yellow-500 py-4 font-bold text-black transition-all duration-300 hover:scale-[1.02] hover:bg-yellow-400 hover:shadow-[0_0_35px_rgba(234,179,8,0.3)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:scale-100"
-            >
-              {loading ? (
-                <>
-                  <span className="h-5 w-5 animate-spin rounded-full border-2 border-black/30 border-t-black" />
-                  Sending...
-                </>
-              ) : (
-                <>
-                  Send Project Inquiry
-                  <ArrowRight
-                    size={19}
-                    className="transition-transform duration-300 group-hover:translate-x-1"
-                  />
-                </>
-              )}
-            </button>
-
-            <p className="text-center text-xs text-gray-600">
-              We typically respond within 24 hours.
+          <h2 id={id + "-title"} className="text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">
+            What would you<br />
+            <span className="bg-gradient-to-r from-amber-300 via-amber-100 to-white bg-clip-text text-transparent">
+              like to build?
+            </span>
+          </h2>
+          <p className="mt-5 max-w-md text-base leading-7 text-gray-300 sm:text-lg sm:leading-8">
+            Tell us who you’re building for and what you want to make easier.
+            A few sentences are enough to start.
+          </p>
+          <div className="mt-7 max-w-md border-t border-white/15 pt-6">
+            <h3 className="text-lg font-semibold">What happens next?</h3>
+            <p className="mt-2 text-sm leading-6 text-gray-300 sm:text-base sm:leading-7">
+              We’ll review your enquiry and follow up by email to discuss the scope and next steps.
+              We typically reply within 24 hours.
             </p>
-
-          </form>
-        </motion.div>
-
-        {/* Bottom Trust Line */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-gray-500">
-          <span>✓ Premium Development</span>
-          <span>✓ Secure Communication</span>
-          <span>✓ Post-Launch Support</span>
+            <a href={"mailto:" + emailAddress} className={linkStyle + " mt-4 inline-flex max-w-full items-center gap-3 py-2 text-sm font-semibold sm:text-base"}>
+              <Mail aria-hidden="true" className="shrink-0" size={19} />
+              <span className="min-w-0 break-words">{emailAddress}</span>
+            </a>
+          </div>
         </div>
 
+        <div className="relative min-w-0 overflow-hidden rounded-[30px] border border-white/[0.14] bg-white/[0.055] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl sm:p-8 xl:p-10">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-amber-200/75 to-transparent" />
+          <h3 id={id + "-form"} className="mb-6 text-2xl font-bold tracking-tight">Project enquiry</h3>
+          <form
+            aria-labelledby={id + "-form"}
+            aria-busy={loading}
+            onSubmit={handleSubmit}
+            onChange={() => {
+              if (status === "success" || status === "error") setStatus("idle");
+            }}
+          >
+            <fieldset disabled={loading} className="m-0 min-w-0 space-y-5 border-0 p-0">
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div className="min-w-0">
+                  <label htmlFor={id + "-name"} className={labelStyle}>Your name</label>
+                  <input
+                    id={id + "-name"} name="name" type="text" autoComplete="name"
+                    placeholder="Full name" required className={fieldStyle}
+                    onInput={event => event.currentTarget.setCustomValidity("")}
+                  />
+                </div>
+                <div className="min-w-0">
+                  <label htmlFor={id + "-email"} className={labelStyle}>Email address</label>
+                  <input
+                    id={id + "-email"} name="email" type="email" autoComplete="email"
+                    placeholder="you@company.com" required className={fieldStyle}
+                  />
+                </div>
+              </div>
+              <div>
+                <label htmlFor={id + "-company"} className={labelStyle}>
+                  Company <span className="ml-1 text-xs font-normal text-gray-400">(optional)</span>
+                </label>
+                <input
+                  id={id + "-company"} name="company" type="text" autoComplete="organization"
+                  placeholder="Company name" className={fieldStyle}
+                />
+              </div>
+              <div>
+                <label htmlFor={id + "-service"} className={labelStyle}>What do you need?</label>
+                <select id={id + "-service"} name="service" required defaultValue="" className={fieldStyle + " [color-scheme:dark]"}>
+                  <option value="" disabled className="bg-[#141414]">Select a service</option>
+                  {services.map(([value, label]) => (
+                    <option key={value} value={value} className="bg-[#141414]">{label}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label htmlFor={id + "-message"} className={labelStyle}>Tell us about your project</label>
+                <textarea
+                  id={id + "-message"} name="message" rows={4} required
+                  placeholder="For example, we want to qualify WhatsApp enquiries and send leads to our CRM."
+                  className={fieldStyle + " resize-y leading-7"}
+                  onInput={event => event.currentTarget.setCustomValidity("")}
+                />
+              </div>
+              <button
+                type="submit" disabled={loading}
+                className="group flex min-h-[52px] w-full items-center justify-center gap-3 rounded-full bg-amber-300 px-5 py-4 font-bold text-black transition-colors hover:bg-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 disabled:cursor-wait disabled:opacity-70"
+              >
+                {loading ? "Sending…" : "Send project enquiry"}
+                {loading ? (
+                  <span aria-hidden="true" className="h-5 w-5 rounded-full border-2 border-black/25 border-t-black motion-safe:animate-spin" />
+                ) : (
+                  <ArrowRight aria-hidden="true" size={19} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+                )}
+              </button>
+            </fieldset>
+          </form>
+          <div role="status" aria-atomic="true">
+            {status === "success" && (
+              <div className="mt-5 flex items-start gap-3 rounded-2xl border border-emerald-300/25 bg-emerald-400/10 p-4 text-sm leading-6 text-emerald-100">
+                <CheckCircle2 aria-hidden="true" size={20} className="mt-0.5 shrink-0" />
+                <p>Thanks for getting in touch. Your enquiry was sent. We typically reply by email within 24 hours.</p>
+              </div>
+            )}
+          </div>
+          {status === "error" && (
+            <p role="alert" className="mt-5 rounded-2xl border border-red-300/25 bg-red-400/10 p-4 text-sm leading-6 text-red-100">
+              We couldn’t confirm delivery. Your details are still here. Please try again or email{" "}
+              <a href={"mailto:" + emailAddress} className={linkStyle + " break-words underline"}>{emailAddress}</a>.
+            </p>
+          )}
+        </div>
       </div>
     </section>
   );

@@ -10,7 +10,11 @@ import { playSantaBell, speakAsSanta, startSantaMic } from './SantaVoiceControll
 import './santa-assistant.css'
 
 export default function SantaAssistant({ config, preview = false }: { config?: Partial<SantaConfig>; preview?: boolean }) {
-  const settings = { ...defaults, ...config }
+  const settings: SantaConfig = {
+    ...defaults,
+    ...config,
+    modelUrl: config?.modelUrl ?? defaults.modelUrl,
+  }
   const id = useId()
   const [view, setView] = useState<'open' | 'minimized' | 'closed'>(preview ? 'open' : 'closed')
   const [messages, setMessages] = useState<ChatMessage[]>(() => [{ role: 'assistant', text: welcome, at: Date.now() }])

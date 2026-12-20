@@ -1,111 +1,121 @@
 "use client";
 
-import { motion } from "framer-motion";
+const technologies = [
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Tailwind CSS",
+  "AWS",
+  "AWS Amplify",
+  "Supabase",
+  "Vercel",
+];
 
 export default function Trusted() {
-  const technologies = [
-    "Next.js",
-    "React",
-    "TypeScript",
-    "Tailwind CSS",
-    "Vercel",
-    "Supabase",
-    "AWS" ,
-    "AWS Amplify" ,
-  ];
-
   return (
-    <section className="relative overflow-hidden border-y border-white/10 bg-[#050505] py-16">
-      
-      {/* Subtle background glow */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2
-        h-72 w-72 -translate-x-1/2 -translate-y-1/2
-        rounded-full bg-yellow-500/[0.04] blur-[120px]"
+    <section
+      className="relative overflow-hidden border-y
+      border-white/10 bg-[#050A11] py-16 md:py-20"
+    >
+      {/* Background glow */}
+
+      <div
+        className="pointer-events-none absolute inset-0
+        bg-[radial-gradient(ellipse_at_center,rgba(80,232,223,0.06),transparent_75%)]"
       />
 
-      <div className="relative mx-auto max-w-7xl px-6">
+      {/* Heading */}
 
-        {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-10 text-center"
-        >
-          <p className="text-xs font-medium uppercase tracking-[0.35em] text-yellow-400">
+      <div className="relative mx-auto max-w-5xl px-6 text-center">
+        <div className="flex items-center justify-center gap-4">
+          <div className="h-px w-10 bg-[#50e8df]/40" />
+
+          <p
+            className="text-xs font-semibold uppercase
+            tracking-[0.3em] text-[#50e8df]"
+          >
             Technology Stack
           </p>
 
-          <h2 className="mt-3 text-2xl font-semibold text-white md:text-3xl">
-            Built with technology that scales.
-          </h2>
-
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-gray-500">
-            We use modern, reliable technologies to build fast,
-            scalable, and future-ready digital products.
-          </p>
-        </motion.div>
-
-        {/* Technology cards */}
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-4">
-          {technologies.map((technology, index) => (
-            <motion.div
-              key={technology}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.08,
-              }}
-              whileHover={{ y: -4 }}
-              className="group relative overflow-hidden rounded-2xl
-              border border-white/10 bg-white/[0.035]
-              px-4 py-6 text-center backdrop-blur-xl
-              transition-all duration-300
-              hover:border-yellow-500/30
-              hover:bg-white/[0.07]"
-            >
-
-              {/* Hover glow */}
-              <div className="pointer-events-none absolute inset-0
-                bg-gradient-to-b from-yellow-500/[0.06]
-                to-transparent opacity-0 transition
-                duration-300 group-hover:opacity-100"
-              />
-
-              <div className="relative">
-
-                {/* Status dot */}
-                <div className="mx-auto mb-4 flex h-8 w-8 items-center
-                  justify-center rounded-full border border-yellow-500/20
-                  bg-yellow-500/[0.08]"
-                >
-                  <span className="h-2 w-2 rounded-full bg-yellow-400
-                    shadow-[0_0_10px_rgba(250,204,21,0.7)]"
-                  />
-                </div>
-
-                <p className="text-sm font-semibold text-gray-300
-                  transition-colors duration-300
-                  group-hover:text-white"
-                >
-                  {technology}
-                </p>
-
-                <p className="mt-1 text-[10px] uppercase
-                  tracking-[0.2em] text-gray-600
-                  group-hover:text-yellow-500/70"
-                >
-                  Integrated
-                </p>
-
-              </div>
-            </motion.div>
-          ))}
+          <div className="h-px w-10 bg-[#50e8df]/40" />
         </div>
 
+        <h2
+          className="mt-5 text-3xl font-semibold
+          tracking-tight text-white md:text-5xl"
+        >
+          Engineered with
+          <span className="text-[#50e8df]">
+            {" "}modern technology.
+          </span>
+        </h2>
+
+        <p
+          className="mx-auto mt-5 max-w-2xl
+          text-sm leading-7 text-slate-400 md:text-base"
+        >
+          We build intelligent software, AI applications
+          and cloud platforms using technologies selected
+          for your business needs.
+        </p>
+      </div>
+
+      {/* Technology showcase */}
+
+      <div
+        className="relative mx-auto mt-12
+        max-w-7xl overflow-hidden"
+      >
+        <div
+          className="pointer-events-none absolute inset-y-0
+          left-0 z-10 w-16 bg-gradient-to-r
+          from-[#050A11] to-transparent md:w-32"
+        />
+
+        <div
+          className="pointer-events-none absolute inset-y-0
+          right-0 z-10 w-16 bg-gradient-to-l
+          from-[#050A11] to-transparent md:w-32"
+        />
+
+        <div className="aether-tech-track flex w-max">
+          {[0, 1].map((group) => (
+            <div
+              key={group}
+              aria-hidden={group === 1}
+              className="flex shrink-0 items-center
+              gap-6 pr-6 md:gap-10 md:pr-10"
+            >
+              {technologies.map((technology) => (
+                <div
+                  key={technology}
+                  className="group flex shrink-0
+                  items-center gap-3 rounded-2xl
+                  border border-white/10
+                  bg-white/[0.035] px-7 py-5
+                  transition-colors duration-300
+                  hover:border-[#50e8df]/40
+                  hover:bg-[#50e8df]/[0.06]"
+                >
+                  <span
+                    className="h-2 w-2 rounded-full
+                    bg-[#50e8df]
+                    shadow-[0_0_12px_#50e8df]"
+                  />
+
+                  <span
+                    className="whitespace-nowrap
+                    text-base font-semibold
+                    text-slate-300 transition-colors
+                    group-hover:text-white md:text-xl"
+                  >
+                    {technology}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

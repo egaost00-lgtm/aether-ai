@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 
 import Navbar from "../components/layout/Navbar";
@@ -7,14 +6,12 @@ import Trusted from "../components/home/Trusted";
 import Services from "../components/home/Services";
 import Portfolio from "../components/home/Portfolio";
 import Process from "@/components/home/Process";
-import Technologies from "@/components/home/Technologies";
+import Stats from "@/components/home/Stats";
 import Testimonials from "@/components/home/Testimonials";
 import Pricing from "@/components/home/Pricing";
 import FAQ from "@/components/home/FAQ";
 import Contact from "@/components/home/Contact";
 import Footer from "@/components/home/Footer";
-import Stats from "@/components/home/Stats";
-import AetherAIChat from "@/components/AetherAIChat";
 
 /* =========================================================
    HOMEPAGE SEO
@@ -71,26 +68,47 @@ export const metadata: Metadata = {
 };
 
 /* =========================================================
-   HOMEPAGE COMPONENT
+   HOMEPAGE
 ========================================================= */
 
 export default function Home() {
   return (
     <>
       <Navbar />
-      <Hero />
-      <Trusted />
-      <Services />
-      <Portfolio />
-      <Process />
-      <Technologies />
-      <Stats />
-      <Testimonials />
-      <Pricing />
-      <FAQ />
-      <Contact />
+
+      <main>
+        {/* HERO SECTION */}
+        <Hero />
+
+        {/* COMPANY & TECHNOLOGY SHOWCASE */}
+        <Trusted /> 
+
+        {/* BUSINESS SERVICES */}
+        <Services />
+
+        {/* FEATURED PROJECTS */}
+        <Portfolio />
+
+        {/* DEVELOPMENT PROCESS */}
+        <Process />
+
+        {/* BUSINESS ACHIEVEMENTS */}
+        <Stats />
+
+        {/* CLIENT TESTIMONIALS */}
+        <Testimonials />
+
+        {/* PRICING & ENGAGEMENT MODELS */}
+        <Pricing />
+
+        {/* FREQUENTLY ASKED QUESTIONS */}
+        <FAQ />
+
+        {/* PROJECT INQUIRY */}
+        <Contact />
+      </main>
+
       <Footer />
-      {/* <AetherAIChat /> */}
     </>
   );
 }

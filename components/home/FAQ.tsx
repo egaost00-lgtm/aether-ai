@@ -1,215 +1,206 @@
-
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
+import Link from "next/link";
 import { Plus, Minus, ArrowUpRight } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
-const faqs = [
+type Question = {
+  q: string;
+  a: string;
+  link?: { href: string; label: string };
+};
+
+const topics: { label: string; questions: Question[] }[] = [
   {
-    q: "What does Aether AI Solutions build?",
-    a: "Aether AI Solutions engineers complete digital products, including AI-powered SaaS platforms, custom business applications, intelligent agents, voice and call automation systems, business intelligence tools, and enterprise software. We bring product architecture, full-stack engineering, AI integration, and deployment together around your business requirements.",
+    label: "Planning & pricing",
+    questions: [
+      {
+        q: "How much does a custom AI product cost?",
+        a: "Our packages show starting prices for each market. Your quote depends on the features, integrations, infrastructure and security you need. We identify separate costs for cloud hosting, third-party APIs and phone services where they apply.",
+        link: { href: "#pricing", label: "Compare starting prices" },
+      },
+      {
+        q: "How long does an AI product take to build?",
+        a: "The timeline depends on what you want to launch first, how ready your data is and which systems we need to connect. After reviewing those details, we propose milestones for development, testing and launch.",
+      },
+      {
+        q: "How do we start a project with Aether AI?",
+        a: "Tell us who will use the product, what they need to do and how they do it today. We’ll discuss your options and propose a scope, milestones and pricing before development begins.",
+        link: { href: "/contact", label: "Share your project brief" },
+      },
+      {
+        q: "Who owns the source code and intellectual property?",
+        a: "Your project agreement sets out who owns the work, which source files you receive and how infrastructure access is handled. We clarify those terms and any third-party licences before development begins.",
+      },
+      {
+        q: "Do you provide support after deployment?",
+        a: "Yes. Support can cover bug fixes, updates, monitoring, performance improvements, AI usage costs and new features. Your agreement specifies the services included, support hours and response times.",
+      },
+    ],
   },
   {
-    q: "Do you build complete AI products or just websites?",
-    a: "We build complete software products, not just interfaces. Depending on the project, this can include frontend and backend development, databases, authentication, dashboards, AI capabilities, API integrations, automated workflows, and cloud deployment. Each engagement is scoped around the product you actually need.",
+    label: "Products & software",
+    questions: [
+      {
+        q: "What does Aether AI Solutions build?",
+        a: "We build custom business applications, SaaS platforms, websites, analytics tools and AI systems. For example, we can connect a customer enquiry form to your CRM and automate how leads reach your sales team.",
+        link: { href: "#portfolio", label: "Explore our live products" },
+      },
+      {
+        q: "Do you build complete AI products or just websites?",
+        a: "We can build the entire product, from the screens customers use to the databases, sign-in system, dashboards and AI features behind them. We can also handle integrations and cloud deployment.",
+      },
+      {
+        q: "Can you develop a custom SaaS product from scratch?",
+        a: "Yes. We can design the product, build user accounts and permissions, connect payment or subscription services and deploy the application. We can also add AI features that support specific user tasks.",
+      },
+      {
+        q: "Do you build business intelligence and AI data analytics systems?",
+        a: "Yes. We can bring supported data sources into a dashboard, track metrics and use AI to highlight trends. The analysis we can offer depends on the quality, availability and structure of your data.",
+      },
+    ],
   },
   {
-    q: "Can you build AI voice agents and call automation systems?",
-    a: "Yes. We can engineer AI voice and call agents for business use cases such as customer support, lead qualification, appointment handling, and inbound or outbound calling. The available capabilities depend on the telephony provider, AI models, integrations, and requirements of the project.",
-  },
-  {
-    q: "Can you build custom AI agents and business automation?",
-    a: "Yes. We develop AI agent systems and workflow automation designed for specific business processes. Depending on the use case, agents can work with approved tools, APIs, business data, and connected applications to assist with tasks such as lead handling, customer support, information retrieval, and operational workflows.",
-  },
-  {
-    q: "Can you develop a custom SaaS product from scratch?",
-    a: "Yes. We can take a SaaS product from architecture and UI/UX through full-stack development, database design, authentication, user roles, dashboards, subscription or payment integrations, and deployment. AI capabilities can be integrated into the product wherever they provide meaningful functionality.",
-  },
-  {
-    q: "Do you build business intelligence and AI data analytics systems?",
-    a: "Yes. We can build data-focused applications that connect to supported data sources, process structured information, visualize metrics, identify trends, and generate AI-assisted insights. The final solution depends on data availability, data quality, integration requirements, and the analysis your business needs.",
-  },
-  {
-    q: "Can you integrate AI with our existing software and APIs?",
-    a: "Yes. We can connect AI capabilities with supported APIs, databases, CRM systems, and other business applications. Integration feasibility depends on available documentation, permissions, provider capabilities, data access, and security requirements.",
-  },
-  {
-    q: "Do you use existing AI models or build custom AI systems?",
-    a: "We select the approach according to the problem, performance requirements, available data, security needs, and budget. Solutions may use existing AI model APIs, retrieval-augmented generation (RAG), custom agent workflows, or specialized model development when appropriate. Custom model training is not required for every project.",
-  },
-  {
-    q: "How much does a custom AI product cost?",
-    a: "Pricing depends on product complexity, AI functionality, integrations, infrastructure, security, and delivery scope. Our published packages provide starting points, while larger SaaS platforms, voice agent systems, multi-agent workflows, and enterprise solutions may require a custom proposal. Third-party API, telephony, and cloud usage costs are clarified separately where applicable.",
-  },
-  {
-    q: "How long does an AI product take to build?",
-    a: "Timelines depend on the scope, integrations, data readiness, testing, and deployment requirements. We define milestones and deliverables after understanding the project rather than promising the same timeline for every product.",
-  },
-  {
-    q: "Do you provide support after deployment?",
-    a: "Yes. Support can include maintenance, bug fixes, security and dependency updates, monitoring, AI or API cost optimization, performance improvements, and feature development. Included services, response times, and support hours depend on the agreed plan.",
-  },
-  {
-    q: "Who owns the source code and intellectual property?",
-    a: "Source-code delivery, intellectual-property ownership, third-party licenses, and infrastructure access are defined in the project agreement. We clarify these terms before development begins so the deliverables and ownership arrangements are understood.",
-  },
-  {
-    q: "How do we start a project with Aether AI?",
-    a: "Share your product idea, business goals, target users, and the problem you want to solve. We will review your requirements, discuss the technical approach, and define the proposed scope, milestones, pricing, and next steps before development begins.",
+    label: "AI & automation",
+    questions: [
+      {
+        q: "Can you build custom AI agents and business automation?",
+        a: "Yes. Agents can qualify leads, answer support questions or retrieve information from your business records. We define which tasks each agent handles and which tools and data it can access.",
+        link: { href: "/ai-agents-pricing", label: "View AI agent pricing" },
+      },
+      {
+        q: "Can you build AI voice agents and call automation systems?",
+        a: "Yes. Voice agents can handle enquiries, book appointments and qualify leads. Inbound and outbound calling options depend on your phone service provider, AI models and the systems you want to connect.",
+      },
+      {
+        q: "Can you integrate AI with our existing software and APIs?",
+        a: "Yes, where your systems support it. We review the API documentation, permissions, data access and security requirements before confirming how to connect your CRM, databases or other applications.",
+      },
+      {
+        q: "Do you use existing AI models or build custom AI systems?",
+        a: "We can build a custom system around an existing model. For example, an assistant can look up relevant passages from approved documents before answering. We consider specialised model development when your data, performance needs, security requirements and budget justify it.",
+      },
+    ],
   },
 ];
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const id = useId();
+  const reducedMotion = useReducedMotion();
+  const [selected, setSelected] = useState(0);
+  const [open, setOpen] = useState<number | null>(0);
+  const topic = topics[selected] ?? topics[0]!;
+  const panelId = id + "-questions";
 
   return (
     <section
       id="faq"
-      className="relative overflow-hidden py-24 md:py-32"
+      aria-labelledby={id + "-heading"}
+      className="relative isolate scroll-mt-28 overflow-hidden bg-[#050505] py-16 text-white sm:py-20 lg:py-28"
     >
-      {/* Background Glow */}
-      <div className="absolute left-1/2 top-1/2 -z-10 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellow-500/5 blur-[160px]" />
-
-      <div className="mx-auto max-w-5xl px-6">
-        {/* Heading */}
-        <div className="mb-16 text-center md:mb-20">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.3em] text-yellow-400">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,rgba(251,191,36,0.07),transparent_65%)]" />
+      <div className="mx-auto grid max-w-7xl items-start gap-8 px-5 sm:px-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-14">
+        <div>
+          <p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-amber-300">
+            <span aria-hidden="true" className="h-px w-9 bg-amber-300/50" />
             FAQ
           </p>
-
-          <h2 className="text-4xl font-black tracking-tight text-white md:text-6xl">
-            Questions?
-            <br />
-            <span className="text-yellow-400">
-              We've got answers.
+          <h2 id={id + "-heading"} className="text-4xl font-black tracking-tight sm:text-5xl xl:text-6xl">
+            Questions?<br />
+            <span className="bg-gradient-to-r from-amber-300 via-amber-100 to-white bg-clip-text text-transparent">
+              We’ve got answers.
             </span>
           </h2>
-
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-gray-400 md:text-lg">
-            Learn how Aether AI engineers intelligent products,
-            AI agents, voice automation, SaaS platforms, and
-            connected business systems.
-          </p>
-        </div>
-
-        {/* FAQ List */}
-        <div className="space-y-4">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index;
-
-            return (
-              <motion.div
-                key={faq.q}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.45,
-                  delay: Math.min(index * 0.04, 0.2),
-                }}
-                className={`group overflow-hidden rounded-2xl border backdrop-blur-xl transition-all duration-300 ${
-                  isOpen
-                    ? "border-yellow-500/40 bg-yellow-500/[0.05] shadow-[0_0_35px_rgba(234,179,8,0.08)]"
-                    : "border-white/10 bg-white/[0.04] hover:border-yellow-500/30"
-                }`}
-              >
-                {/* Question */}
+          <div role="group" aria-label="Choose a question topic" className="mt-7 grid gap-2 lg:max-w-sm">
+            {topics.map(({ label, questions }, index) => {
+              const active = selected === index;
+              return (
                 <button
+                  key={label}
                   type="button"
-                  onClick={() =>
-                    setOpenIndex(isOpen ? null : index)
-                  }
-                  className="flex w-full items-center justify-between gap-4 p-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-yellow-400 md:gap-6 md:p-8"
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-answer-${index}`}
-                  id={`faq-question-${index}`}
+                  aria-pressed={active}
+                  aria-controls={panelId}
+                  onClick={() => {
+                    if (!active) {
+                      setSelected(index);
+                      setOpen(0);
+                    }
+                  }}
+                  className={`flex min-h-12 items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 ${
+                    active
+                      ? "border-amber-200/40 bg-amber-200/10 text-amber-200"
+                      : "border-white/10 bg-white/[0.035] text-gray-200 hover:border-white/25 hover:bg-white/[0.07]"
+                  }`}
                 >
-                  <div className="flex min-w-0 items-start gap-4 md:gap-5">
-                    <span
-                      aria-hidden="true"
-                      className={`pt-1 text-sm font-bold transition-colors ${
-                        isOpen
-                          ? "text-yellow-400"
-                          : "text-gray-600"
-                      }`}
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-
-                    <h3
-                      className={`text-base font-semibold leading-7 transition-colors md:text-xl ${
-                        isOpen
-                          ? "text-white"
-                          : "text-gray-200 group-hover:text-white"
-                      }`}
-                    >
-                      {faq.q}
-                    </h3>
-                  </div>
-
-                  <span
-                    aria-hidden="true"
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 md:h-10 md:w-10 ${
-                      isOpen
-                        ? "bg-yellow-500 text-black"
-                        : "bg-white/5 text-gray-400 group-hover:bg-yellow-500/10 group-hover:text-yellow-400"
-                    }`}
-                  >
-                    {isOpen ? (
-                      <Minus size={18} />
-                    ) : (
-                      <Plus size={18} />
-                    )}
+                  {label}
+                  <span className="text-xs font-medium tabular-nums">
+                    {questions.length}<span className="sr-only"> questions</span>
                   </span>
                 </button>
-
-                {/* Answer */}
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={`faq-answer-${index}`}
-                      role="region"
-                      aria-labelledby={`faq-question-${index}`}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{
-                        duration: 0.3,
-                        ease: "easeInOut",
-                      }}
-                    >
-                      <div className="border-t border-white/10 px-5 pb-6 pt-5 md:px-8 md:pb-7 md:pt-6">
-                        <p className="max-w-3xl pl-8 text-sm leading-7 text-gray-400 md:pl-9 md:text-base md:leading-8">
-                          {faq.a}
-                        </p>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
 
-        {/* Bottom CTA */}
-        <div className="mt-14 rounded-3xl border border-white/10 bg-white/[0.03] p-7 text-center backdrop-blur-xl md:p-10">
-          <p className="text-lg font-semibold text-white">
-            Building something intelligent?
+        <div id={panelId} className="min-w-0 space-y-3">
+          <p aria-live="polite" aria-atomic="true" className="sr-only">
+            {topic.label}, {topic.questions.length} questions
           </p>
-
-          <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-gray-400 md:text-base">
-            Tell us about your product, automation, or AI system.
-            Let's discuss the engineering your business needs.
-          </p>
-
-          <a
-            href="/contact"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-yellow-500 px-7 py-3 font-semibold text-black transition hover:scale-105 hover:bg-yellow-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-          >
-            Discuss Your Project
-            <ArrowUpRight size={18} />
-          </a>
+          {topic.questions.map(({ q, a, link }, index) => {
+            const active = index === open;
+            const questionId = id + "-q-" + selected + "-" + index;
+            const answerId = questionId + "-answer";
+            return (
+              <div
+                key={q}
+                className={`overflow-hidden rounded-3xl border shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] backdrop-blur-xl transition-colors ${
+                  active
+                    ? "border-amber-200/35 bg-gradient-to-br from-amber-200/[0.09] to-white/[0.045]"
+                    : "border-white/[0.14] bg-white/[0.05] hover:border-amber-200/30"
+                }`}
+              >
+                <h3>
+                  <button
+                    type="button"
+                    id={questionId}
+                    aria-expanded={active}
+                    aria-controls={answerId}
+                    onClick={() => setOpen(active ? null : index)}
+                    className="flex w-full items-center justify-between gap-4 rounded-3xl p-5 text-left text-base font-semibold leading-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-300 sm:px-7 sm:text-lg sm:leading-7"
+                  >
+                    {q}
+                    <span aria-hidden="true" className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${active ? "bg-amber-300 text-black" : "bg-white/[0.07] text-amber-200"}`}>
+                      {active ? <Minus size={18} /> : <Plus size={18} />}
+                    </span>
+                  </button>
+                </h3>
+                <div id={answerId} role="region" aria-labelledby={questionId} hidden={!active}>
+                  {active && (
+                    <motion.div
+                      initial={reducedMotion ? false : { y: 5 }}
+                      animate={{ y: 0 }}
+                      transition={{ duration: reducedMotion ? 0 : 0.2 }}
+                      className="px-5 pb-6 sm:px-7"
+                    >
+                      <p className="border-t border-white/10 pt-4 text-[0.9375rem] leading-7 text-gray-300 sm:text-base sm:leading-8">{a}</p>
+                      {link && (
+                        <Link href={link.href} className="mt-3 inline-flex min-h-11 items-center gap-2 rounded text-sm font-semibold text-amber-200 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">
+                          {link.label}<ArrowUpRight aria-hidden="true" size={16} />
+                        </Link>
+                      )}
+                    </motion.div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+          <div className="flex flex-wrap items-center justify-between gap-3 px-1 pt-4">
+            <p className="text-sm text-gray-300">Have a question about your project?</p>
+            <Link href="/contact" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-amber-300 px-5 py-3 text-sm font-semibold text-black transition-colors hover:bg-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300">
+              Talk to us <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>

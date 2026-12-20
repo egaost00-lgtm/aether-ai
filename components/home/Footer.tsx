@@ -1,232 +1,146 @@
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Mail,
-  Sparkles,
-} from "lucide-react";
+import { ArrowUpRight, Code2, Mail } from "lucide-react";
+
+const company = [
+  ["About Aether", "/about"],
+  ["Portfolio", "/portfolio"],
+  ["Our process", "/#process"],
+  ["FAQ", "/#faq"],
+  ["Contact", "/contact"],
+  ["Client portal", "/signup"],
+] as const;
+
+const services = [
+  ["All services", "/services"],
+  ["Software development", "/solutions/software-development"],
+  ["AI agents & automation", "/ai-agents-pricing"],
+  ["SaaS engineering", "/solutions/saas-engineering"],
+  ["Cloud & DevOps", "/solutions/cloud-devops"],
+  ["Enterprise IT", "/solutions/enterprise-it"],
+  ["Managed IT", "/solutions/managed-it"],
+] as const;
+
+const products = [
+  ["Aether AI Council", "https://ai.aetheraisolutions.in"],
+  ["StreamFlix AI", "https://streamflix.aetheraisolutions.in"],
+  ["ExamAI", "https://exam-ai-amber.vercel.app/"],
+  ["The Pulse", "https://the-pulse-olive.vercel.app"],
+  ["BharatPlay", "https://bharatplay.aetheraisolutions.in"],
+] as const;
+
+const policies = [
+  ["Privacy Policy", "/privacy"],
+  ["Terms & Conditions", "/terms"],
+  ["Refund Policy", "/refund"],
+] as const;
+
+const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300";
+const linkStyle = "inline-flex min-h-10 items-center gap-1.5 rounded text-sm leading-5 text-gray-300 transition-colors hover:text-amber-200 " + focus;
+const heading = "mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-amber-200";
+
+function FooterLinks({ title, links }: {
+  title: string;
+  links: ReadonlyArray<readonly [string, string]>;
+}) {
+  return (
+    <nav aria-label={title} className="min-w-0">
+      <h2 className={heading}>{title}</h2>
+      <ul className="space-y-1">
+        {links.map(([label, href]) => (
+          <li key={href}>
+            {href.startsWith("https://") ? (
+              <a className={linkStyle} href={href} target="_blank" rel="noopener noreferrer">
+                {label}
+                <ArrowUpRight size={14} className="shrink-0 text-amber-200/80" aria-hidden="true" />
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ) : (
+              <Link className={linkStyle} href={href}>{label}</Link>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-[#050505]">
-
-      {/* Background Glow */}
-      <div className="absolute bottom-0 left-1/2 h-[350px] w-[600px] -translate-x-1/2 rounded-full bg-yellow-500/5 blur-[140px]" />
-
-      <div className="relative mx-auto max-w-7xl px-6">
-
-        {/* CTA */}
-        <div className="border-b border-white/10 py-20">
-
-          <div className="flex flex-col items-start justify-between gap-10 md:flex-row md:items-center">
-
-            <div>
-              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-yellow-500/20 bg-yellow-500/10 px-4 py-2 text-xs uppercase tracking-[0.25em] text-yellow-400">
-                <Sparkles size={14} />
-                Let's Build
-              </div>
-
-              <h2 className="max-w-3xl text-4xl font-black tracking-tight text-white md:text-6xl">
-                Have an idea?
-                <br />
-                <span className="text-yellow-400">
-                  Let's make it real.
-                </span>
-              </h2>
-
-              <p className="mt-5 max-w-xl text-gray-400">
-                From websites and AI applications to SaaS platforms and
-                automation systems — let's build something exceptional.
-              </p>
-            </div>
-
+    <footer className="relative isolate border-t border-white/10 bg-[#050505] text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,rgba(251,191,36,0.055),transparent_65%)]" />
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
+        <div className="flex flex-col items-start justify-between gap-6 border-b border-white/10 py-10 md:flex-row md:items-center md:py-12">
+          <div>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+              Have an idea?{" "}
+              <span className="inline-block bg-gradient-to-r from-amber-300 via-amber-100 to-white bg-clip-text text-transparent">
+                Let’s make it real.
+              </span>
+            </h2>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 md:shrink-0">
+            <Link href="/#pricing" className={linkStyle}>View pricing</Link>
             <Link
               href="/contact"
-              className="group flex shrink-0 items-center gap-3 rounded-full bg-yellow-500 px-7 py-4 font-bold text-black transition-all duration-300 hover:scale-105 hover:bg-yellow-400 hover:shadow-[0_0_35px_rgba(234,179,8,0.3)]"
+              className={"group inline-flex min-h-12 items-center gap-2 rounded-full bg-amber-300 px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-amber-200 " + focus}
             >
-              Start Your Project
-
-              <ArrowUpRight
-                size={19}
-                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
+              Start your project
+              <ArrowUpRight aria-hidden="true" size={17} className="motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
             </Link>
-
           </div>
-
         </div>
 
-        {/* Main Footer */}
-        <div className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
-
-          {/* Brand */}
-          <div className="lg:col-span-2">
-
-            <Link href="/" className="inline-block">
-              <div className="flex items-center gap-3">
-
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-yellow-500 font-black text-black shadow-[0_0_25px_rgba(234,179,8,0.2)]">
-                  A
-                </div>
-
-                <div>
-                  <h3 className="text-xl font-bold text-white">
-                    Aether AI
-                  </h3>
-
-                  <p className="text-xs tracking-[0.15em] text-gray-500">
-                    SOLUTIONS
-                  </p>
-                </div>
-
-              </div>
+        <div className="grid gap-y-9 py-12 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-[1.5fr_0.85fr_1.1fr_1fr] lg:gap-x-8 lg:py-16">
+          <div className="min-w-0 sm:col-span-3 lg:col-span-1">
+            <Link href="/" aria-label="Aether AI Solutions home" className={"inline-flex items-center gap-3 rounded-full " + focus}>
+              <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-full border border-[#50e8df]/30 bg-[#50e8df]/10 text-lg font-bold text-[#50e8df]">A</span>
+              <span className="text-lg font-semibold leading-tight tracking-tight">
+                Aether AI
+                <span className="mt-1 block text-[10px] font-medium tracking-[0.2em] text-gray-300">SOLUTIONS</span>
+              </span>
             </Link>
 
-            <p className="mt-6 max-w-md leading-7 text-gray-400">
-              Building intelligent digital products that combine
-              design, engineering, and artificial intelligence.
+            <p className="mt-5 max-w-sm text-sm leading-7 text-gray-300">
+              Based in India, we build AI agents, custom software and SaaS products for businesses worldwide.
             </p>
 
-   <a
-  href="mailto:hello@aetheraisolutions.in?subject=Project%20Inquiry%20-%20Aether%20AI%20Solutions"
-  className="mt-6 inline-flex items-center gap-2 text-sm text-gray-400 transition hover:text-yellow-400"
->
-  <Mail size={16} />
-  hello@aetheraisolutions.in
-</a>
-
+            <address className="mt-4 not-italic">
+              <a
+                href="mailto:hello@aetheraisolutions.in?subject=Project%20Inquiry%20-%20Aether%20AI%20Solutions"
+                className={linkStyle + " max-w-full"}
+              >
+                <Mail size={16} aria-hidden="true" className="shrink-0 text-amber-200" />
+                <span className="min-w-0 break-words">hello@aetheraisolutions.in</span>
+              </a>
+            </address>
+            <a
+              href="https://github.com/egaost00-lgtm/streamflix-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkStyle}
+            >
+              <Code2 size={16} aria-hidden="true" className="shrink-0 text-amber-200" />
+              StreamFlix AI on GitHub
+              <ArrowUpRight size={14} aria-hidden="true" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </div>
 
-          {/* Navigation */}
-          <div>
-            <h4 className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-white">
-              Navigation
-            </h4>
-
-            <div className="flex flex-col gap-4">
-
-              <Link
-                href="/"
-                className="text-gray-400 transition hover:translate-x-1 hover:text-yellow-400"
-              >
-                Home
-              </Link>
-
-              <Link
-                href="/services"
-                className="text-gray-400 transition hover:translate-x-1 hover:text-yellow-400"
-              >
-                Services
-              </Link>
-
-              <Link
-                href="/portfolio"
-                className="text-gray-400 transition hover:translate-x-1 hover:text-yellow-400"
-              >
-                Portfolio
-              </Link>
-
-              <Link
-                href="/about"
-                className="text-gray-400 transition hover:translate-x-1 hover:text-yellow-400"
-              >
-                About
-              </Link>
-
-              <Link
-                href="/contact"
-                className="text-gray-400 transition hover:translate-x-1 hover:text-yellow-400"
-              >
-                Contact
-              </Link>
-
-            </div>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h4 className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-white">
-              Services
-            </h4>
-
-            <div className="flex flex-col gap-4 text-gray-400">
-
-              <Link
-                href="/services"
-                className="transition hover:translate-x-1 hover:text-yellow-400"
-              >
-                Website Development
-              </Link>
-
-              <Link
-                href="/services"
-                className="transition hover:translate-x-1 hover:text-yellow-400"
-              >
-                AI Solutions
-              </Link>
-
-              <Link
-                href="/services"
-                className="transition hover:translate-x-1 hover:text-yellow-400"
-              >
-                UI / UX Design
-              </Link>
-
-              <Link
-                href="/services"
-                className="transition hover:translate-x-1 hover:text-yellow-400"
-              >
-                Automation
-              </Link>
-
-              <Link
-                href="/services"
-                className="transition hover:translate-x-1 hover:text-yellow-400"
-              >
-                SaaS Development
-              </Link>
-
-            </div>
-          </div>
-
+          <FooterLinks title="Company" links={company} />
+          <FooterLinks title="Services" links={services} />
+          <FooterLinks title="Live products" links={products} />
         </div>
 
-     {/* Bottom Bar */}
-<div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-7 text-sm md:flex-row">
-
-  <p className="text-gray-500">
-    © {new Date().getFullYear()} Aether AI Solutions. All rights reserved.
-  </p>
-
-  <div className="flex flex-wrap items-center justify-center gap-6">
-
-    <Link
-      href="/privacy"
-      className="text-gray-400 transition hover:text-yellow-400"
-    >
-      Privacy Policy
-    </Link>
-
-    <Link
-      href="/terms"
-      className="text-gray-400 transition hover:text-yellow-400"
-    >
-      Terms &amp; Conditions
-    </Link>
-   <Link
-  href="/refund"
-  className="text-gray-400 transition hover:text-yellow-400"
->
-  Refund Policy
-</Link>
-
-    <span className="text-gray-600">
-      Built with precision.
-    </span>
-
-  </div>
-
-</div>
-
+        <div className="flex flex-col gap-4 border-t border-white/10 py-6 text-sm md:flex-row md:items-center md:justify-between">
+          <p className="leading-6 text-gray-400">
+            © {new Date().getFullYear()} Aether AI Solutions. All rights reserved.
+          </p>
+          <nav aria-label="Policies" className="flex flex-wrap gap-x-5 gap-y-1">
+            {policies.map(([label, href]) => (
+              <Link key={href} className={linkStyle} href={href}>{label}</Link>
+            ))}
+          </nav>
+        </div>
       </div>
     </footer>
   );

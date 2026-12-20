@@ -1,166 +1,133 @@
 "use client";
 
-import { motion } from "framer-motion";
-import {
-  Search,
-  PenTool,
-  Code2,
-  Rocket,
-  ArrowRight,
-} from "lucide-react";
+import Link from "next/link";
+import { motion, useReducedMotion } from "framer-motion";
+import { Search, PenTool, Code2, Rocket, ArrowRight } from "lucide-react";
 
 const steps = [
   {
-    number: "01",
     title: "Discovery",
-    description:
-      "We understand your business, goals, audience, and requirements to create a clear product strategy.",
     icon: Search,
+    description:
+      "We walk through your current workflow with you, identify the problem and agree on what the first release should do.",
+    outcome: "A prioritised project scope",
   },
   {
-    number: "02",
     title: "Design",
-    description:
-      "We transform the strategy into a premium UI/UX experience focused on clarity, usability, and conversions.",
     icon: PenTool,
+    description:
+      "We map the steps your users will take. You review the key screens and give feedback before development begins.",
+    outcome: "Screen designs for review",
   },
   {
-    number: "03",
     title: "Development",
-    description:
-      "Our team builds your digital product using modern technologies, AI, scalable architecture, and clean code.",
     icon: Code2,
+    description:
+      "We build the core features, connect your existing tools and test the product against the tasks your team needs to complete.",
+    outcome: "A working version to test",
   },
   {
-    number: "04",
     title: "Launch & Scale",
-    description:
-      "After testing and optimization, we launch your product and help you continuously improve and scale it.",
     icon: Rocket,
+    description:
+      "We run final checks, deploy the product and use feedback from real users to plan what to improve next.",
+    outcome: "A live product and next steps",
   },
 ];
 
 export default function Process() {
+  const reduceMotion = useReducedMotion();
+
   return (
     <section
       id="process"
-      className="relative overflow-hidden bg-[#050505] py-32 text-white"
+      aria-labelledby="process-heading"
+      className="relative isolate scroll-mt-28 overflow-hidden bg-[#050505] py-20 text-white sm:py-24 lg:py-28"
     >
-      {/* Background Glow */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[650px] w-[650px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellow-500/[0.035] blur-[180px]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.055),transparent_70%)]"
+      />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
-
-        {/* Heading */}
-        <div className="mx-auto mb-20 max-w-3xl text-center">
-
-          <p className="mb-4 text-sm uppercase tracking-[0.35em] text-yellow-400">
-            Our Process
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
+        <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-16">
+          <p className="mb-4 flex items-center justify-center gap-4 text-xs font-semibold uppercase tracking-[0.32em] text-amber-300">
+            <span aria-hidden="true" className="h-px w-9 bg-amber-300/40" />
+            Our process
+            <span aria-hidden="true" className="h-px w-9 bg-amber-300/40" />
           </p>
-
-          <h2 className="text-5xl font-black tracking-tight md:text-7xl">
-            From idea
-            <br />
-            <span className="text-yellow-400">to reality.</span>
+          <h2
+            id="process-heading"
+            className="text-4xl font-black tracking-tight sm:text-5xl lg:text-7xl"
+          >
+            From idea{" "}
+            <span className="inline-block bg-gradient-to-r from-amber-300 via-amber-100 to-white bg-clip-text text-transparent">
+              to reality.
+            </span>
           </h2>
-
-          <p className="mx-auto mt-7 max-w-2xl text-lg leading-8 text-gray-400">
-            A simple, transparent workflow designed to turn your vision
-            into a polished digital product that is ready to grow.
+          <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-gray-300 sm:text-lg">
+            See what we build together, when you give feedback and what you
+            receive at each stage.
           </p>
-
         </div>
 
-        {/* Process Grid */}
-        <div className="relative grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <ol className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+          {steps.map(({ title, icon: Icon, description, outcome }, index) => (
+            <motion.li
+              key={title}
+              initial={reduceMotion ? false : { y: 16 }}
+              whileInView={{ y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: reduceMotion ? 0 : 0.4, delay: reduceMotion ? 0 : index * 0.07 }}
+              className="flex min-w-0"
+            >
+              <div className="group relative isolate flex w-full flex-col overflow-hidden rounded-[30px] border border-white/[0.14] bg-white/[0.055] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl transition-colors duration-300 hover:border-amber-200/40 hover:bg-white/[0.075] sm:p-7">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-amber-200/[0.08] via-transparent to-emerald-100/[0.035] opacity-40 transition-opacity duration-500 group-hover:opacity-100"
+                />
 
-          {/* Connecting Line */}
-          <div className="pointer-events-none absolute left-[12%] right-[12%] top-[52px] hidden h-px bg-gradient-to-r from-transparent via-yellow-500/30 to-transparent xl:block" />
-
-          {steps.map((step, index) => {
-            const Icon = step.icon;
-
-            return (
-              <motion.div
-                key={step.number}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.12,
-                }}
-                whileHover={{ y: -8 }}
-                className="group relative rounded-[30px] border border-white/10 bg-white/[0.035] p-8 transition-all duration-500 hover:border-yellow-500/30 hover:bg-white/[0.055]"
-              >
-
-                {/* Number + Icon */}
-                <div className="relative z-10 mb-8 flex items-center justify-between">
-
-                  <div className="flex h-20 w-20 items-center justify-center rounded-full border border-yellow-500/25 bg-[#080808] text-2xl font-black text-yellow-400 shadow-[0_0_35px_rgba(234,179,8,0.08)] transition-all duration-500 group-hover:border-yellow-500/50 group-hover:shadow-[0_0_40px_rgba(234,179,8,0.18)]">
-                    {step.number}
-                  </div>
-
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-yellow-500/10 text-yellow-400 transition-all duration-500 group-hover:rotate-6 group-hover:bg-yellow-500 group-hover:text-black">
-                    <Icon size={22} />
-                  </div>
-
+                <div aria-hidden="true" className="mb-6 flex items-center justify-between gap-4">
+                  <span className="grid h-14 w-14 place-items-center rounded-2xl border border-white/15 bg-white/[0.07] text-amber-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] transition-colors group-hover:border-amber-200/40 group-hover:bg-amber-300/10">
+                    <Icon size={26} strokeWidth={1.75} />
+                  </span>
+                  <span className="h-px grow bg-gradient-to-r from-amber-200/30 to-white/10" />
+                  <span className="text-2xl font-semibold tabular-nums tracking-tight text-amber-100/75">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                 </div>
 
-                {/* Title */}
-                <h3 className="text-2xl font-bold tracking-tight">
-                  {step.title}
-                </h3>
-
-                {/* Description */}
-                <p className="mt-4 min-h-[120px] leading-7 text-gray-400">
-                  {step.description}
+                <h3 className="text-2xl font-bold tracking-tight">{title}</h3>
+                <p className="mb-7 mt-3 grow text-[0.9375rem] leading-7 text-gray-300">
+                  {description}
                 </p>
 
-                {/* Step Indicator */}
-                <div className="mt-8 flex items-center gap-3">
-
-                  <div className="h-1 flex-1 overflow-hidden rounded-full bg-white/10">
-                    <div className="h-full w-1/3 rounded-full bg-yellow-500 transition-all duration-700 group-hover:w-full" />
-                  </div>
-
-                  <ArrowRight
-                    size={17}
-                    className="text-yellow-400 transition-transform duration-300 group-hover:translate-x-1"
-                  />
-
+                <div className="border-t border-white/[0.12] pt-5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-300">
+                    What you get
+                  </p>
+                  <p className="mt-2 text-base font-medium leading-6 text-white">{outcome}</p>
                 </div>
+              </div>
+            </motion.li>
+          ))}
+        </ol>
 
-                {/* Hover Glow */}
-                <div className="pointer-events-none absolute -bottom-16 -right-16 h-40 w-40 rounded-full bg-yellow-500/10 opacity-0 blur-[70px] transition duration-500 group-hover:opacity-100" />
-
-              </motion.div>
-            );
-          })}
-
+        <div className="mt-8 flex flex-col items-start justify-between gap-6 rounded-[30px] border border-amber-200/15 bg-gradient-to-r from-amber-200/[0.07] to-white/[0.035] p-7 md:flex-row md:items-center md:px-10">
+          <div>
+            <h3 className="text-2xl font-bold tracking-tight">What do you want to build?</h3>
+            <p className="mt-2 max-w-xl leading-7 text-gray-300">
+              Start with the problem you want to solve. We can work out the technical details together.
+            </p>
+          </div>
+          <Link
+            href="/contact"
+            className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-3 rounded-full bg-amber-300 px-6 py-3 text-sm font-semibold text-black transition-colors hover:bg-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
+          >
+            Discuss your project
+            <ArrowRight aria-hidden="true" size={18} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+          </Link>
         </div>
-
-        {/* Bottom Statement */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="mt-16 rounded-[30px] border border-yellow-500/15 bg-yellow-500/[0.04] p-8 text-center"
-        >
-          <p className="text-xl font-semibold md:text-2xl">
-            Clear process.{" "}
-            <span className="text-yellow-400">
-              Better products.
-            </span>{" "}
-            Faster execution.
-          </p>
-
-          <p className="mt-3 text-gray-400">
-            No unnecessary complexity — just focused execution from
-            concept to launch.
-          </p>
-        </motion.div>
-
       </div>
     </section>
   );

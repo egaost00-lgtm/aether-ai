@@ -1,188 +1,85 @@
-"use client";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-import { motion } from "framer-motion";
+// Enable only after checking project records, survey results,
+// support coverage and the basis for the experience figure.
+const showBusinessStats: boolean = false;
 
-const stats = [
-  {
-    value: "50+",
-    title: "Projects Completed",
-    description: "Digital products delivered",
-  },
-  {
-    value: "98%",
-    title: "Client Satisfaction",
-    description: "Focused on quality & results",
-  },
-  {
-    value: "24/7",
-    title: "Support Available",
-    description: "Reliable ongoing assistance",
-  },
-  {
-    value: "5+",
-    title: "Years of Experience",
-    description: "Building digital solutions",
-  },
+// Snapshot of the homepage Portfolio.tsx. Update when projects or links change.
+const portfolioStats = [
+  { value: "8", title: "Projects showcased", description: "From AI research tools to healthcare and education." },
+  { value: "5", title: "Live products", description: "Explore Aether AI Council, ExamAI and three other live products." },
+  { value: "5", title: "GitHub links", description: "Explore the code behind projects like StreamFlix AI and BharatPlay." },
+];
+
+const businessStats = [
+  { value: "50+", title: "Projects completed", description: "Digital products delivered" },
+  { value: "98%", title: "Client satisfaction", description: "Focused on quality and results" },
+  { value: "24/7", title: "Support available", description: "Ongoing technical assistance" },
+  { value: "5+", title: "Years of experience", description: "Building digital products" },
 ];
 
 export default function Stats() {
+  const stats = showBusinessStats ? businessStats : portfolioStats;
+
   return (
     <section
       id="stats"
-      className="relative overflow-hidden bg-[#050505] py-32 text-white"
+      aria-labelledby="stats-heading"
+      className="relative isolate scroll-mt-28 overflow-hidden bg-[#050505] py-16 text-white sm:py-20"
     >
-      {/* Tricolour Ambient Glow */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        {/* Saffron */}
-        <div className="absolute left-1/2 top-[-180px] h-[420px] w-[700px] -translate-x-1/2 rounded-full bg-orange-500/[0.045] blur-[150px]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.06),transparent_70%)]"
+      />
+      <div className="mx-auto max-w-7xl px-5 sm:px-6">
+        <div className="relative overflow-hidden rounded-[30px] border border-white/[0.14] bg-white/[0.05] px-6 py-9 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-xl sm:px-10 sm:py-12">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-amber-200/[0.06] via-transparent to-emerald-100/[0.025]"
+          />
 
-        {/* White */}
-        <div className="absolute left-1/2 top-1/2 h-[350px] w-[650px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/[0.025] blur-[150px]" />
-
-        {/* Green */}
-        <div className="absolute bottom-[-180px] left-1/2 h-[420px] w-[700px] -translate-x-1/2 rounded-full bg-green-500/[0.045] blur-[150px]" />
-      </div>
-
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
-
-        {/* Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mb-20 text-center"
-        >
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.35em] text-orange-300">
-            Our Track Record
-          </p>
-
-          <h2 className="text-5xl font-black tracking-tight text-white md:text-6xl">
-            Results That
-            <span className="bg-gradient-to-r from-orange-300 via-white to-green-400 bg-clip-text text-transparent">
-              {" "}
-              Speak.
-            </span>
-          </h2>
-
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-400">
-            We measure success by the products we build, the
-            experiences we create, and the results we deliver.
-          </p>
-        </motion.div>
-
-        {/* Stats */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-
-          {stats.map((stat, index) => (
-            <motion.div
-              key={stat.title}
-              initial={{ opacity: 0, y: 45 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.6,
-                delay: index * 0.1,
-              }}
-              whileHover={{ y: -10 }}
-              className="
-                group relative overflow-hidden rounded-3xl
-                border border-white/15
-                bg-gradient-to-b
-                from-orange-500/[0.07]
-                via-white/[0.025]
-                to-green-500/[0.07]
-                p-8 text-center
-                backdrop-blur-2xl
-                shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]
-                transition-all duration-500
-                hover:border-white/25
-                hover:from-orange-500/[0.11]
-                hover:via-white/[0.045]
-                hover:to-green-500/[0.11]
-                hover:shadow-[0_20px_70px_rgba(255,255,255,0.06)]
-              "
-            >
-
-              {/* Glass Shine */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/[0.08] via-transparent to-transparent opacity-60" />
-
-              {/* Saffron Glow */}
-              <div className="pointer-events-none absolute -right-20 -top-20 h-44 w-44 rounded-full bg-orange-500/[0.12] opacity-0 blur-3xl transition duration-700 group-hover:opacity-100" />
-
-              {/* Green Glow */}
-              <div className="pointer-events-none absolute -bottom-20 -left-20 h-44 w-44 rounded-full bg-green-500/[0.12] opacity-0 blur-3xl transition duration-700 group-hover:opacity-100" />
-
-              {/* Number */}
-              <motion.h3
-                initial={{ scale: 0.8, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{
-                  duration: 0.5,
-                  delay: index * 0.1 + 0.2,
-                }}
-                className="
-                  relative text-5xl font-black tracking-tight
-                  bg-gradient-to-b from-orange-300 via-white to-green-400
-                  bg-clip-text text-transparent
-                  md:text-6xl
-                "
-              >
-                {stat.value}
-              </motion.h3>
-
-              {/* Title */}
-              <h4 className="relative mt-6 text-xl font-bold text-white">
-                {stat.title}
-              </h4>
-
-              {/* Description */}
-              <p className="relative mt-3 text-sm leading-6 text-gray-400">
-                {stat.description}
+          <div className="relative flex flex-col items-start justify-between gap-5 border-b border-white/10 pb-7 sm:flex-row sm:items-center">
+            <div>
+              <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-amber-300">
+                <span aria-hidden="true" className="h-px w-8 bg-amber-300/50" />
+                Aether AI Solutions
               </p>
+              <h2 id="stats-heading" className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+                {showBusinessStats ? "Our track record" : "Our portfolio"}{" "}
+                <span className="inline-block bg-gradient-to-r from-amber-300 via-amber-100 to-white bg-clip-text text-transparent">
+                  in numbers.
+                </span>
+              </h2>
+            </div>
+            <Link
+              href="#portfolio"
+              className="group inline-flex min-h-11 shrink-0 items-center gap-3 rounded-full border border-amber-200/30 bg-amber-200/[0.05] px-5 py-3 text-sm font-semibold text-amber-100 transition-colors hover:border-amber-200/60 hover:bg-amber-200/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
+            >
+              Explore projects
+              <ArrowRight size={17} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+            </Link>
+          </div>
 
-              {/* Tricolour Accent */}
-              <div className="relative mx-auto mt-7 h-[2px] w-14 overflow-hidden rounded-full bg-gradient-to-r from-orange-400 via-white to-green-400 opacity-70 transition-all duration-500 group-hover:w-full group-hover:opacity-100" />
-
-            </motion.div>
-          ))}
-
+          <dl className={`relative mt-2 grid gap-x-8 sm:mt-4 ${showBusinessStats ? "sm:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"}`}>
+            {stats.map(({ value, title, description }) => (
+              <div key={title} className="group flex flex-col pt-7">
+                <dt className="mt-4 text-lg font-semibold tracking-tight sm:text-xl">{title}</dt>
+                <dd className="order-first text-5xl font-bold leading-none tracking-tight text-amber-200 tabular-nums sm:text-6xl lg:text-7xl">
+                  {value}
+                </dd>
+                <dd className="mt-2 max-w-sm text-sm leading-6 text-gray-300">
+                  {description}
+                </dd>
+                <dd aria-hidden="true" className="mt-auto pt-6">
+                  <div className="h-px bg-white/10">
+                    <div className="h-full w-12 bg-gradient-to-r from-amber-300 to-amber-100/50 motion-safe:transition-[width] motion-safe:duration-500 group-hover:w-full" />
+                  </div>
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
-
-        {/* Bottom Statement */}
-        <motion.div
-          initial={{ opacity: 0, y: 25 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="
-            relative mt-16 overflow-hidden rounded-3xl
-            border border-white/10
-            bg-gradient-to-r
-            from-orange-500/[0.035]
-            via-white/[0.02]
-            to-green-500/[0.035]
-            px-8 py-8 text-center
-            backdrop-blur-2xl
-          "
-        >
-          {/* Glass shine */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/[0.04] via-transparent to-white/[0.04]" />
-
-          <p className="relative text-lg font-medium text-gray-300">
-            Building better digital experiences,
-            <span className="bg-gradient-to-r from-orange-300 via-white to-green-400 bg-clip-text text-transparent">
-              {" "}
-              one product at a time.
-            </span>
-          </p>
-
-          <p className="relative mt-2 text-sm text-gray-500">
-            From concept and design to development, launch, and growth.
-          </p>
-        </motion.div>
-
       </div>
     </section>
   );
