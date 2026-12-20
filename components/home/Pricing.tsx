@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -18,8 +18,13 @@ import {
   Rocket,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import {
+  servicePricing,
+  carePricing,
+  type ServiceMarket,
+} from "../../lib/servicePricing";
 
-type Market = "india" | "uk" | "international";
+type Market = ServiceMarket;
 
 type Plan = {
   name: string;
@@ -33,16 +38,21 @@ internationalPrice: string;
   popular?: boolean;
 };
 
+/* =========================================================
+   DEVELOPMENT & AI ENGINEERING
+   Shared company pricing
+========================================================= */
+
 const plans: Plan[] = [
   {
-    name: "Business Website",
+    ...servicePricing.businessWebsite,
+
     eyebrow: "WEB DEVELOPMENT",
     icon: Globe,
-  indiaPrice: "₹50,000+",
-ukPrice: "£1,000+",
-internationalPrice: "$1,500+",
+
     description:
       "Premium business websites designed to establish credibility, attract customers, and support business growth.",
+
     features: [
       "Business discovery & planning",
       "Premium responsive UI/UX",
@@ -54,15 +64,16 @@ internationalPrice: "$1,500+",
       "14 days of agreed bug-fix support",
     ],
   },
+
   {
-    name: "AI Automation",
+    ...servicePricing.aiAutomation,
+
     eyebrow: "BUSINESS AUTOMATION",
     icon: Workflow,
-    indiaPrice: "₹1,25,000+",
-ukPrice: "£2,500+",
-internationalPrice: "$3,500+",
+
     description:
       "Connect business applications and automate repetitive operations through intelligent workflows.",
+
     features: [
       "Workflow discovery & mapping",
       "One defined automation workflow",
@@ -74,15 +85,16 @@ internationalPrice: "$3,500+",
       "Workflow documentation",
     ],
   },
+
   {
-    name: "AI Agent Development",
+    ...servicePricing.aiAgentDevelopment,
+
     eyebrow: "INTELLIGENT AI AGENTS",
     icon: Bot,
-   indiaPrice: "₹1,00,000+",
-ukPrice: "£2,000+",
-internationalPrice: "$2,500+",
+
     description:
       "Custom AI assistants and agents designed around your business knowledge, tools, and workflows.",
+
     features: [
       "AI agent discovery & design",
       "One defined AI agent",
@@ -93,17 +105,19 @@ internationalPrice: "$2,500+",
       "Testing & deployment",
       "Initial optimization & handover",
     ],
+
     popular: true,
   },
+
   {
-    name: "Launchpad MVP",
+    ...servicePricing.launchpadMVP,
+
     eyebrow: "AI PRODUCT DEVELOPMENT",
     icon: Rocket,
-   indiaPrice: "₹2,50,000+",
-ukPrice: "£5,000+",
-internationalPrice: "$6,000+",
+
     description:
       "Turn a validated business idea into a working full-stack digital product with focused AI capabilities.",
+
     features: [
       "Product discovery & scoping",
       "Premium product UI/UX",
@@ -115,15 +129,16 @@ internationalPrice: "$6,000+",
       "30 days of agreed post-launch support",
     ],
   },
+
   {
-    name: "Scale Product",
+    ...servicePricing.scaleProduct,
+
     eyebrow: "SAAS & SOFTWARE ENGINEERING",
     icon: Code2,
-    indiaPrice: "₹5,00,000+",
-ukPrice: "£10,000+",
-internationalPrice: "$12,000+",
+
     description:
       "Build scalable SaaS products and integrated business applications with intelligent capabilities.",
+
     features: [
       "Custom SaaS or business application",
       "Advanced backend architecture",
@@ -136,15 +151,16 @@ internationalPrice: "$12,000+",
       "60 days of agreed post-launch support",
     ],
   },
+
   {
-    name: "AI Transformation",
+    ...servicePricing.aiTransformation,
+
     eyebrow: "ADVANCED AI ENGINEERING",
     icon: Brain,
-   indiaPrice: "₹12,00,000+",
-ukPrice: "£25,000+",
-internationalPrice: "$30,000+",
+
     description:
       "Advanced AI systems engineered around complex workflows, proprietary data, and multiple business applications.",
+
     features: [
       "AI architecture & technical discovery",
       "Custom AI applications",
@@ -157,15 +173,16 @@ internationalPrice: "$30,000+",
       "Production deployment planning",
     ],
   },
+
   {
-    name: "Enterprise Solutions",
+    ...servicePricing.enterpriseSolutions,
+
     eyebrow: "ENTERPRISE TECHNOLOGY",
     icon: Building2,
-   indiaPrice: "Custom Quote",
-ukPrice: "Custom Quote",
-internationalPrice: "Custom Quote",
+
     description:
       "Purpose-built software, AI infrastructure, and enterprise systems designed for complex organizational requirements.",
+
     features: [
       "Enterprise technical discovery",
       "Custom software architecture",
@@ -180,15 +197,18 @@ internationalPrice: "Custom Quote",
   },
 ];
 
+/* =========================================================
+   MONTHLY CARE & OPTIMIZATION
+   Shared company pricing
+========================================================= */
 
 const carePlans = [
   {
-    name: "Essential Care",
-    indiaPrice: "₹20,000",
-    ukPrice: "£300",
-    internationalPrice: "$450",
+    ...carePricing.essentialCare,
+
     description:
       "Ongoing technical maintenance and operational support for business websites, applications, and digital products.",
+
     features: [
       "Defined monthly maintenance scope",
       "Bug fixes within agreed limits",
@@ -196,14 +216,16 @@ const carePlans = [
       "Email support",
       "Monthly maintenance summary",
     ],
+
+    popular: false,
   },
+
   {
-    name: "Growth Care",
-    indiaPrice: "₹40,000",
-    ukPrice: "£750",
-    internationalPrice: "$1,000",
+    ...carePricing.growthCare,
+
     description:
       "Continuous engineering, AI optimization, and technical enhancements for growing businesses.",
+
     features: [
       "Everything in Essential Care",
       "Defined monthly enhancement hours",
@@ -212,15 +234,16 @@ const carePlans = [
       "Priority support",
       "Monthly optimization review",
     ],
+
     popular: true,
   },
+
   {
-    name: "Scale & Reliability",
-    indiaPrice: "₹75,000+",
-    ukPrice: "£1,500+",
-    internationalPrice: "$2,000+",
+    ...carePricing.scaleReliability,
+
     description:
       "Advanced engineering support for demanding SaaS platforms, AI systems, and business-critical applications.",
+
     features: [
       "Expanded maintenance coverage",
       "Monitoring where configured",
@@ -229,6 +252,8 @@ const carePlans = [
       "Performance & reliability reviews",
       "Custom support arrangements",
     ],
+
+    popular: false,
   },
 ];
 
@@ -236,6 +261,37 @@ const carePlans = [
 
 export default function Pricing() {
   const [market, setMarket] = useState<Market>("india");
+
+useEffect(() => {
+  try {
+    const savedMarket = sessionStorage.getItem(
+      "aether-pricing-market"
+    );
+
+    if (
+      savedMarket === "india" ||
+      savedMarket === "uk" ||
+      savedMarket === "international"
+    ) {
+      setMarket(savedMarket);
+    }
+  } catch {
+    // Continue with default market.
+  }
+}, []);
+
+function handleMarketChange(selected: Market) {
+  setMarket(selected);
+
+  try {
+    sessionStorage.setItem(
+      "aether-pricing-market",
+      selected
+    );
+  } catch {
+    // Continue if browser storage is unavailable.
+  }
+}
 
   
 
@@ -368,7 +424,7 @@ export default function Pricing() {
               <button
                 key={option.id}
                 type="button"
-                onClick={() => setMarket(option.id)}
+                onClick={() => handleMarketChange(option.id)}
                 aria-pressed={market === option.id}
                 className={`flex items-center justify-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition-all duration-300 sm:px-6 sm:text-sm ${
                   market === option.id

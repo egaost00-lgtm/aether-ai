@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import {
@@ -16,7 +16,10 @@ import {
 import { motion } from "framer-motion";
 
 
-type Market = "india" | "uk" | "international";
+import {
+  agentPricing,
+  type Market,
+} from "../../lib/agentPricing";
 
 const plans = [
   {
@@ -25,20 +28,7 @@ const plans = [
     eyebrow: "INTELLIGENT CUSTOMER ACQUISITION",
     icon: MessageCircle,
 
-    pricing: {
-      india: {
-        setup: "₹75,000",
-        monthly: "₹15,000",
-      },
-      uk: {
-        setup: "£1,500",
-        monthly: "£300",
-      },
-      international: {
-        setup: "$2,000",
-        monthly: "$400",
-      },
-    },
+ pricing: agentPricing.whatsapp.pricing,
 
     description:
       "Turn unanswered customer enquiries into qualified business opportunities with an intelligent WhatsApp agent engineered around your business.",
@@ -63,20 +53,9 @@ const plans = [
     eyebrow: "INTELLIGENT LEAD AUTOMATION",
     icon: MessageCircle,
 
-    pricing: {
-      india: {
-        setup: "₹1,00,000",
-        monthly: "₹20,000",
-      },
-      uk: {
-        setup: "£2,000",
-        monthly: "£400",
-      },
-      international: {
-        setup: "$2,500",
-        monthly: "$550",
-      },
-    },
+    pricing: agentPricing.instagram.pricing,
+
+    
 
     description:
       "Transform supported social conversations into structured business opportunities with AI-assisted engagement and intelligent lead management.",
@@ -101,20 +80,7 @@ const plans = [
     eyebrow: "CONNECTED BUSINESS INTELLIGENCE",
     icon: Workflow,
 
-    pricing: {
-      india: {
-        setup: "₹2,50,000",
-        monthly: "₹50,000",
-      },
-      uk: {
-        setup: "£5,000",
-        monthly: "£1,000",
-      },
-      international: {
-        setup: "$6,000",
-        monthly: "$1,250",
-      },
-    },
+   pricing: agentPricing.automation.pricing,
 
     description:
       "Engineer connected AI workflows that streamline customer engagement, business operations, lead management and repetitive processes.",
@@ -162,6 +128,24 @@ const benefits = [
 
 export default function AIAgentsPricingPage() {
   const [market, setMarket] = useState<Market>("india");
+
+useEffect(() => {
+  try {
+    const savedMarket = sessionStorage.getItem(
+      "aether-pricing-market"
+    );
+
+    if (
+      savedMarket === "india" ||
+      savedMarket === "uk" ||
+      savedMarket === "international"
+    ) {
+      setMarket(savedMarket);
+    }
+  } catch {
+    // Continue with default market.
+  }
+}, []);
 
   const currency =
     market === "india"
@@ -339,7 +323,18 @@ export default function AIAgentsPricingPage() {
       <button
         key={option.id}
         type="button"
-        onClick={() => setMarket(option.id)}
+        onClick={() => {
+  setMarket(option.id);
+
+  try {
+    sessionStorage.setItem(
+      "aether-pricing-market",
+      option.id
+    );
+  } catch {
+    // Continue if browser storage is unavailable.
+  }
+}}
         aria-pressed={market === option.id}
         className={`flex items-center justify-center gap-2 rounded-full px-3 py-3 text-xs font-semibold transition-all duration-300 sm:px-6 sm:text-sm ${
           market === option.id

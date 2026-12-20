@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
-
+import SantaWidget from "./components/santa/SantaWidget";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
@@ -227,7 +227,9 @@ export default function RootLayout({
 
         {children}
 
-      </body>
+<SantaWidget />
+
+</body>
     </html>
   );
 }
