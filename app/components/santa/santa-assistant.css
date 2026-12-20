@@ -350,3 +350,75 @@
 .santa-message .santa-markdown > :last-child {
   margin-bottom: 0;
 }
+/* Mobile Santa optimization */
+
+@media (max-width: 730px) {
+
+  .santa-embedded {
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .santa-stage-embedded {
+    width: 90px;
+    height: 110px;
+  }
+
+  .santa-stage-embedded .santa-character-visual {
+    inset: 0 0 22px;
+  }
+
+  .santa-stage-embedded .santa-bubble {
+    display: none !important;
+  }
+
+  .santa-stage-embedded .santa-embedded-label {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 30px;
+    white-space: nowrap;
+  }
+
+  .santa-stage-embedded .santa-character-trigger {
+    inset: 0;
+  }
+
+  .santa-embedded .santa-chat {
+    width: min(400px, calc(100vw - 24px));
+    height: min(540px, calc(100dvh - 150px));
+    border-radius: 22px;
+  }
+}
+/* Mobile chat experience */
+
+@media (max-width: 730px) {
+
+  .santa-dock:has(.santa-chat)
+  .santa-stage-embedded {
+    display: none;
+  }
+
+  .santa-embedded .santa-chat {
+    width: min(440px, calc(100vw - 24px));
+    height: min(650px, calc(100dvh - 48px));
+    border-radius: 22px;
+  }
+
+  .santa-embedded .santa-chat-scroll {
+    padding: 14px;
+    overscroll-behavior: contain;
+  }
+
+  .santa-embedded .santa-input-frame input {
+    font-size: 16px;
+  }
+
+  .santa-embedded .santa-chat-head {
+    padding: 12px;
+  }
+
+  .santa-embedded .santa-composer {
+    padding: 10px 12px 4px;
+  }
+}
