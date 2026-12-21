@@ -1,20 +1,97 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CheckCircle2, Mail } from "lucide-react";
+
+import { useSearchParams } from "next/navigation";
+import { servicePricing, carePricing } from "../../lib/servicePricing";
 
 const emailAddress = "hello@aetheraisolutions.in";
 
-// Keep the submitted values in sync with /api/contact.
+// Each option keeps the existing server category and adds detail in the message.
+const web = "Website Development";
+const ai = "AI Application & AI Agent";
+const saas = "SaaS Product Development";
+const analytics = "Data Analytics & Business Intelligence";
 const services = [
-  ["Website Development", "Websites & web applications"],
-  ["AI Application & AI Agent", "AI applications & agents"],
-  ["SaaS Product Development", "SaaS product development"],
-  ["Business Automation", "Business automation"],
-  ["Data Analytics & Business Intelligence", "Data analytics & business intelligence"],
-  ["UI / UX Design", "UI/UX design"],
-  ["Other", "Other / I’m not sure yet"],
+  ["Websites & web applications", web],
+  [servicePricing.landingPage.name, web],
+  [servicePricing.businessWebsite.name, web],
+  [servicePricing.ecommerceWebsite.name, web],
+  [servicePricing.customWebApplication.name, web],
+  [servicePricing.bookingPlatform.name, web],
+  [servicePricing.mobileApplication.name, "Other"],
+  ["AI applications & agents", ai],
+  [servicePricing.aiAgentDevelopment.name, ai],
+  [servicePricing.aiAutomation.name, "Business Automation"],
+  ["Business automation", "Business Automation"],
+  [servicePricing.businessDashboard.name, analytics],
+  ["Data analytics & business intelligence", analytics],
+  ["SaaS product development", saas],
+  [servicePricing.launchpadMVP.name, saas],
+  [servicePricing.scaleProduct.name, saas],
+  [servicePricing.aiTransformation.name, ai],
+  [servicePricing.enterpriseSolutions.name, "Other"],
+  ["UI/UX design", "UI / UX Design"],
+  ["Cloud & deployment", "Other"],
+  ["Security review", "Other"],
+  [carePricing.websiteCare.name, "Other"],
+  [carePricing.essentialCare.name, "Other"],
+  [carePricing.growthCare.name, "Other"],
+  [carePricing.scaleReliability.name, "Other"],
+  ["Other / I’m not sure yet", "Other"],
 ] as const;
+
+const projects = [
+  ["Aether AI Council", "AI applications & agents"],
+  ["GharBuddy", servicePricing.bookingPlatform.name],
+  ["BharatRail AI", "AI applications & agents"],
+  ["ExamAI", "SaaS product development"],
+  ["AURACARE", "Websites & web applications"],
+  ["AI Marketing Studio", "Business automation"],
+  ["The Pulse", "Websites & web applications"],
+  ["StreamFlix AI", "AI applications & agents"],
+  ["Network Security Assessment", "Security review"],
+  ["BharatPlay", "Websites & web applications"],
+] as const;
+
+const markets = [["INR", "India (INR)"], ["GBP", "UK (GBP)"], ["USD", "Global (USD)"]] as const;
+const plans = [...Object.values(servicePricing), ...Object.values(carePricing)];
+const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+type Selection = { service: string; project: string; market: string };
+const empty: Selection = { service: "", project: "", market: "" };
+
+function fromQuery(query: string): Selection {
+  const params = new URLSearchParams(query);
+  const plan = plans.find(item => slug(item.name) === params.get("plan"));
+  const project = projects.find(([title]) => title === params.get("project"));
+  const market = markets.find(([code]) => code === params.get("market"));
+  return {
+    service: plan?.name ?? project?.[1] ?? "",
+    project: project?.[0] ?? "",
+    market: market?.[0] ?? "",
+  };
+}
+
+// Isolate the URL reader so the rest of the form can render on static pages.
+function EnquirySource({ apply }: { apply: (value: Selection) => void }) {
+  const query = useSearchParams()?.toString() ?? "";
+  useEffect(() => { apply(fromQuery(query)); }, [query, apply]);
+  return null;
+}
+
+function enquiryDetails(selection: Selection, message: string) {
+  const choice = services.find(([label]) => label === selection.service);
+  const market = markets.find(([code]) => code === selection.market);
+  const project = projects.find(([title]) => title === selection.project);
+  const notes = [
+    choice && "Requested service: " + choice[0],
+    market && "Pricing market: " + market[1],
+    project && "Similar project: " + project[0],
+  ].filter(Boolean).join("\n");
+  return { service: choice?.[1] ?? "Other", message: notes + "\n\n" + message };
+}
 
 const fieldStyle =
   "block min-h-12 w-full min-w-0 rounded-2xl border border-white/20 bg-black/30 px-4 py-3 text-base text-white outline-none transition-colors placeholder:text-gray-400 hover:border-white/30 focus:border-amber-200 focus:ring-2 focus:ring-amber-200/25 disabled:opacity-70";
@@ -24,6 +101,7 @@ const linkStyle =
 
 export default function Contact() {
   const id = useId();
+  const [selection, setSelection] = useState<Selection>(empty);
   const pending = useRef(false);
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const loading = status === "sending";
@@ -39,13 +117,12 @@ export default function Contact() {
       name: read("name"),
       email: read("email"),
       company: read("company"),
-      service: read("service"),
-      message: read("message"),
+      ...enquiryDetails(selection, read("message")),
     };
 
     // Native required validation accepts spaces in text fields.
     for (const key of ["name", "message"] as const) {
-      if (!payload[key]) {
+      if (!read(key)) {
         const field = form.querySelector<HTMLInputElement | HTMLTextAreaElement>(
           '[name="' + key + '"]'
         );
@@ -70,6 +147,7 @@ export default function Contact() {
         return;
       }
       form.reset();
+      setSelection(empty);
       setStatus("success");
     } catch {
       setStatus("error");
@@ -84,6 +162,7 @@ export default function Contact() {
       aria-labelledby={id + "-title"}
       className="relative isolate scroll-mt-28 overflow-hidden bg-[#050505] py-16 text-white sm:py-20 lg:py-28"
     >
+      <Suspense fallback={null}><EnquirySource apply={setSelection} /></Suspense>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_40%,rgba(251,191,36,0.075),transparent_65%)]"
@@ -107,7 +186,7 @@ export default function Contact() {
           <div className="mt-7 max-w-md border-t border-white/15 pt-6">
             <h3 className="text-lg font-semibold">What happens next?</h3>
             <p className="mt-2 text-sm leading-6 text-gray-300 sm:text-base sm:leading-7">
-              We’ll review your enquiry and follow up by email to discuss the scope and next steps.
+              Akash Rajpoot, founder of Aether AI Solutions, will review your enquiry and follow up by email to discuss your project.
               We typically reply within 24 hours.
             </p>
             <a href={"mailto:" + emailAddress} className={linkStyle + " mt-4 inline-flex max-w-full items-center gap-3 py-2 text-sm font-semibold sm:text-base"}>
@@ -157,13 +236,31 @@ export default function Contact() {
               </div>
               <div>
                 <label htmlFor={id + "-service"} className={labelStyle}>What do you need?</label>
-                <select id={id + "-service"} name="service" required defaultValue="" className={fieldStyle + " [color-scheme:dark]"}>
-                  <option value="" disabled className="bg-[#141414]">Select a service</option>
-                  {services.map(([value, label]) => (
-                    <option key={value} value={value} className="bg-[#141414]">{label}</option>
+                <select id={id + "-service"} name="service" required value={selection.service}
+                  onChange={event => setSelection({ ...selection, service: event.target.value })}
+                  className={fieldStyle + " [color-scheme:dark]"}>
+                  <option value="" disabled>Select a service or package</option>
+                  {services.map(([label]) => (
+                    <option key={label} value={label} className="bg-[#141414]">{label}</option>
                   ))}
                 </select>
               </div>
+              <div>
+                <label htmlFor={id + "-market"} className={labelStyle}>Pricing market (optional)</label>
+                <select id={id + "-market"} name="market" value={selection.market}
+                  onChange={event => setSelection({ ...selection, market: event.target.value })}
+                  className={fieldStyle + " [color-scheme:dark]"}>
+                  <option value="">No preference</option>
+                  {markets.map(([code, label]) => <option key={code} value={code}>{label}</option>)}
+                </select>
+              </div>
+              {selection.project && (
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-amber-200/20 bg-amber-200/5 px-4 py-2 text-sm text-amber-100">
+                  <span>Similar project: {selection.project}</span>
+                  <button type="button" className={linkStyle + " min-h-11 underline"}
+                    onClick={() => setSelection({ ...selection, project: "" })}>Remove reference</button>
+                </div>
+              )}
               <div>
                 <label htmlFor={id + "-message"} className={labelStyle}>Tell us about your project</label>
                 <textarea

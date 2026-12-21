@@ -1,38 +1,26 @@
 import type { MetadataRoute } from "next";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://aetheraisolutions.in";
+const origin = "https://aetheraisolutions.in";
 
-  return [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/services`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/portfolio`,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-  ];
+// List public pages on this host. Homepage sections share the root URL.
+const paths = [
+  "/",
+  "/about",
+  "/services",
+  "/portfolio",
+  "/contact",
+  "/solutions/software-development",
+  "/solutions/cloud-devops",
+  "/solutions/enterprise-it",
+  "/solutions/saas-engineering",
+  "/solutions/managed-it",
+  "/ai-agents-pricing",
+  "/privacy",
+  "/terms",
+  "/refund",
+] as const;
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  // Add lastModified only when a page has a reliable content update date.
+  return paths.map((path) => ({ url: new URL(path, origin).href }));
 }

@@ -1,15 +1,27 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-// Enable only after checking project records, survey results,
-// support coverage and the basis for the experience figure.
+// Keep disabled until each business metric has been verified.
 const showBusinessStats: boolean = false;
 
-// Snapshot of the homepage Portfolio.tsx. Update when projects or links change.
+// Snapshot of Portfolio.tsx, including the flagship and collapsed cards.
+// Update these totals when projects, statuses or repository links change.
 const portfolioStats = [
-  { value: "8", title: "Projects showcased", description: "From AI research tools to healthcare and education." },
-  { value: "5", title: "Live products", description: "Explore Aether AI Council, ExamAI and three other live products." },
-  { value: "5", title: "GitHub links", description: "Explore the code behind projects like StreamFlix AI and BharatPlay." },
+  {
+    value: "10",
+    title: "Projects showcased",
+    description: "Explore projects in home services, rail travel, education, healthcare and more.",
+  },
+  {
+    value: "7",
+    title: "Live products",
+    description: "Try GharBuddy, plan a trip with BharatRail AI or ask Aether AI Council a question.",
+  },
+  {
+    value: "5",
+    title: "GitHub links",
+    description: "Explore the code behind StreamFlix AI and BharatPlay, or read the network security assessment.",
+  },
 ];
 
 const businessStats = [
@@ -38,7 +50,6 @@ export default function Stats() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-br from-amber-200/[0.06] via-transparent to-emerald-100/[0.025]"
           />
-
           <div className="relative flex flex-col items-start justify-between gap-5 border-b border-white/10 pb-7 sm:flex-row sm:items-center">
             <div>
               <p className="mb-3 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-amber-300">
@@ -60,7 +71,6 @@ export default function Stats() {
               <ArrowRight size={17} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
             </Link>
           </div>
-
           <dl className={`relative mt-2 grid gap-x-8 sm:mt-4 ${showBusinessStats ? "sm:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"}`}>
             {stats.map(({ value, title, description }) => (
               <div key={title} className="group flex flex-col pt-7">
@@ -68,9 +78,7 @@ export default function Stats() {
                 <dd className="order-first text-5xl font-bold leading-none tracking-tight text-amber-200 tabular-nums sm:text-6xl lg:text-7xl">
                   {value}
                 </dd>
-                <dd className="mt-2 max-w-sm text-sm leading-6 text-gray-300">
-                  {description}
-                </dd>
+                <dd className="mt-2 max-w-sm text-sm leading-6 text-gray-300">{description}</dd>
                 <dd aria-hidden="true" className="mt-auto pt-6">
                   <div className="h-px bg-white/10">
                     <div className="h-full w-12 bg-gradient-to-r from-amber-300 to-amber-100/50 motion-safe:transition-[width] motion-safe:duration-500 group-hover:w-full" />

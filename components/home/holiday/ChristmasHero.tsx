@@ -18,7 +18,7 @@ function Action({ primary, reduced }: { primary?: boolean; reduced: boolean }) {
   const x = useMotionValue(0), y = useMotionValue(0)
   const spring = { stiffness: 290, damping: 20 }
   const mx = useSpring(x, spring), my = useSpring(y, spring)
-  return <motion.a href={`/${primary ? 'contact' : 'portfolio'}`} style={{ color: primary ? "#02050b" : "#f8fafc", ...(reduced ? {} : { x: mx, y: my }) }}
+  return <motion.a href={primary ? '/contact' : '/portfolio'} style={{ color: primary ? "#02050b" : "#f8fafc", ...(reduced ? {} : { x: mx, y: my }) }}
     onPointerMove={event => {
       if (reduced || event.pointerType !== 'mouse') return
       const rect = event.currentTarget.getBoundingClientRect()
@@ -28,7 +28,7 @@ function Action({ primary, reduced }: { primary?: boolean; reduced: boolean }) {
     className={`group inline-flex min-h-[52px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full border px-4 text-sm font-bold transition-colors sm:min-h-[55px] sm:gap-3.5 sm:px-6 ${primary
       ? 'border-[#f8fafc] bg-[#f8fafc] text-[#02050b] shadow-[0_2px_27px_#a0d7ff28] hover:border-[#ffe6ac] hover:bg-[#ffe6ac]'
       : 'border-[#b4cbea]/34 bg-[#071324]/54 text-[#f8fafc] hover:border-[#b7d4f4]/65 hover:bg-[#193452]/65'}`}>
-    {primary ? 'Build with us' : 'Explore our work'} <span className={`transition-transform group-hover:translate-x-0.5 ${primary ? 'group-hover:-translate-y-0.5' : ''}`}><Icon direction={primary ? 'up' : 'right'}/></span>
+    {primary ? 'Start Your Project' : 'Explore Our Work'} <span className={`transition-transform group-hover:translate-x-0.5 ${primary ? 'group-hover:-translate-y-0.5' : ''}`}><Icon direction={primary ? 'up' : 'right'}/></span>
   </motion.a>
 }
 
@@ -182,43 +182,53 @@ export default function ChristmasHero({ greeting }: { greeting: string }) {
   }, [greeting, reduced])
   return (
     <div className="aether-holiday">
-        <section data-aether-holiday="" ref={hero} aria-labelledby="headline" className="relative isolate min-h-svh overflow-hidden bg-[#02050b] text-white">
-          <Atmosphere festive={!!greeting} paused={hidden || offscreen} layer={layer}/>
-          <div className="relative mx-auto flex min-h-svh max-w-[1600px] flex-col pt-[calc(68px+env(safe-area-inset-top))] lg:min-h-[max(760px,100svh)] lg:justify-center lg:pb-[68px] lg:pt-[calc(77px+env(safe-area-inset-top))]">
-            <div className="pointer-events-none relative z-20 px-6 pt-10 sm:px-10 sm:pt-12 lg:w-[57%] lg:py-8 lg:pl-[5.1%] lg:pr-0">
-              {greeting && <div className="mb-7 flex w-fit items-center gap-2.5 rounded-full border border-[#eac17a]/30 bg-[#eac17a]/7 px-3.5 py-2 text-sm font-semibold leading-5 text-[#ffdb97] sm:mb-8 sm:px-4">
-                <span className="text-[17px] leading-none text-[#ffe6ac] drop-shadow-[0_0_5px_#f8bd67b0] motion-safe:animate-[aether-star-breathe_5s_ease-in-out_infinite]" aria-hidden="true">✦</span>{greeting}
-              </div>}
-              <div className="mb-4 flex items-center gap-3 text-sm font-semibold tracking-[.245em] text-[#efc988] sm:mb-5"><span className="h-px w-7 shrink-0 bg-[#efc988]/75"/>ENGINEERED FOR WHAT&apos;S NEXT</div>
-              <h1 id="headline" className="holiday-display text-[clamp(42px,10.95vw,62px)] font-semibold leading-[.985] tracking-[-.06em] lg:text-[clamp(72px,6.4vw,105px)]">
-                <span className="block text-[#f8fafc]">Intelligence.</span>
-                <span className="block text-[#dce6f1]">Engineered for</span>
-                <span className="block w-fit bg-[linear-gradient(105deg,#ecfbff_0%,#a3eaff_58%,#79caff_100%)] bg-clip-text pb-[.09em] text-transparent">your next.</span>
-              </h1>
-              <p className="mt-4 max-w-[540px] text-[17px] leading-[1.6] text-[#c4d0df] sm:mt-5 sm:text-[18px] xl:text-[19px]">We turn ambitious ideas into intelligent solutions. AI, custom software, and SaaS — built in India, designed for the world.</p>
-              <div className="pointer-events-auto mt-7 flex w-fit flex-wrap gap-2.5 sm:mt-8 sm:gap-3.5">
-                <Action primary reduced={reduced}/><Action reduced={reduced}/>
-              </div>
-              <Countdown/>
+      <section data-aether-holiday="" ref={hero} aria-labelledby="headline" className="relative isolate min-h-svh overflow-hidden bg-[#02050b] text-white">
+        <Atmosphere festive={!!greeting} paused={hidden || offscreen} layer={layer}/>
+        <div className="relative mx-auto flex min-h-svh max-w-[1600px] flex-col pt-[calc(68px+env(safe-area-inset-top))] lg:min-h-[max(760px,100svh)] lg:justify-center lg:pb-[68px] lg:pt-[calc(77px+env(safe-area-inset-top))]">
+          <div className="pointer-events-none relative z-20 px-6 pt-10 sm:px-10 sm:pt-12 lg:w-[57%] lg:py-8 lg:pl-[5.1%] lg:pr-0">
+            {greeting && <div className="mb-7 flex w-fit items-center gap-2.5 rounded-full border border-[#eac17a]/30 bg-[#eac17a]/7 px-3.5 py-2 text-sm font-semibold leading-5 text-[#ffdb97] sm:mb-8 sm:px-4">
+              <span className="text-[17px] leading-none text-[#ffe6ac] drop-shadow-[0_0_5px_#f8bd67b0] motion-safe:animate-[aether-star-breathe_5s_ease-in-out_infinite]" aria-hidden="true">✦</span>{greeting}
+            </div>}
+            <div className="mb-4 flex items-center gap-3 text-[11px] font-semibold tracking-[.16em] text-[#efc988] sm:mb-5 sm:text-sm sm:tracking-[.21em]">
+              <span className="h-px w-7 shrink-0 bg-[#efc988]/75"/>HUMAN-LED · AI-POWERED
             </div>
-            {greeting && <InteractiveTree input={input} density={density} reduced={reduced} paused={offscreen || hidden}/>}
-            <div className="relative z-20 mx-6 mt-auto flex flex-wrap items-center justify-between gap-x-4 border-t border-[#b5d6ff]/18 pb-[env(safe-area-inset-bottom)] sm:mx-10 lg:absolute lg:inset-x-[5.1%] lg:bottom-0 lg:mx-0">
-              <span className="flex min-h-11 items-center gap-2.5 py-2 text-xs font-semibold leading-5 tracking-[.145em] text-[#c2d1e2] lg:min-h-[63px]"><span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[#eac17a]"/>BASED IN INDIA. BUILDING BEYOND BORDERS.</span>
-              <a href="#aether-holiday-quotes" className="group flex min-h-11 items-center gap-2.5 text-xs font-semibold tracking-[.17em] text-[#eaf1f9] hover:text-[#ffe6ac] lg:min-h-[63px]"><span>SCROLL TO EXPLORE</span><span className="transition-transform group-hover:translate-y-1"><Icon direction="down"/></span></a>
+            <h1 id="headline" className="holiday-display text-[clamp(28px,9.1vw,64px)] font-semibold leading-[1.03] tracking-[-.055em] lg:text-[clamp(50px,5vw,80px)]">
+              <span className="block text-[#f8fafc]">We Build Software.</span>{' '}
+              <span className="block text-[#dce6f1]">We Engineer</span>{' '}
+              <span className="block w-fit bg-[linear-gradient(105deg,#ecfbff_0%,#a3eaff_58%,#79caff_100%)] bg-clip-text pb-[.09em] text-transparent">Intelligence.</span>
+            </h1>
+            <p className="mt-4 max-w-[550px] text-[17px] leading-[1.6] text-[#c4d0df] sm:mt-5 sm:text-[18px] xl:text-[19px]">
+              Aether AI Solutions builds web and mobile apps, SaaS platforms and AI agents that automate everyday work.
+              You work directly with our founder from the first call to launch.
+            </p>
+            <div className="pointer-events-auto mt-7 flex w-fit flex-wrap gap-2.5 sm:mt-8 sm:gap-3.5">
+              <Action primary reduced={reduced}/><Action reduced={reduced}/>
             </div>
+            <Countdown/>
           </div>
-        </section>
-        <section id="aether-holiday-quotes" className="text-white scroll-mt-[77px] border-t border-[#adcbef]/11 bg-[#050b16]">
-          <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-16 sm:px-10 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:px-[5.1%] lg:py-24">
-            <div><p className="mb-4 flex items-center gap-3 text-sm font-semibold tracking-[.13em] text-[#efc988]"><span className="h-px w-7 bg-[#efc988]"/>Intelligence, in motion.</p>
-              <h2 className="holiday-display text-[clamp(35px,5vw,66px)] font-semibold leading-[1.05] tracking-[-.055em]">Human ambition.<br/><span className="text-[#a7e6ff]">Artificial intelligence.</span></h2>
-            </div>
-            <div className="lg:pl-12"><p className="text-[18px] leading-[1.7] text-[#c4d0df]">Big thinkers. Thoughtful builders.<br/>Your next technology partner.</p>
-              <a href={`/about`} className="group mt-4 inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-[#ffe6ac]">About Aether AI Solutions <Icon/></a>
-            </div>
+          {greeting && <InteractiveTree input={input} density={density} reduced={reduced} paused={offscreen || hidden}/>}
+          <div className="relative z-20 mx-6 mt-auto flex flex-wrap items-center justify-between gap-x-4 border-t border-[#b5d6ff]/18 pb-[env(safe-area-inset-bottom)] sm:mx-10 lg:absolute lg:inset-x-[5.1%] lg:bottom-0 lg:mx-0">
+            <span className="flex min-h-11 items-center gap-2.5 py-2 text-xs font-semibold leading-5 tracking-[.145em] text-[#c2d1e2] lg:min-h-[63px]"><span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-[#eac17a]"/>FOUNDER-LED ENGINEERING · BUILT IN INDIA · GLOBAL DELIVERY</span>
+            <a href="#aether-holiday-quotes" className="group flex min-h-11 items-center gap-2.5 text-xs font-semibold tracking-[.17em] text-[#eaf1f9] hover:text-[#ffe6ac] lg:min-h-[63px]"><span>SCROLL TO EXPLORE</span><span className="transition-transform group-hover:translate-y-1"><Icon direction="down"/></span></a>
           </div>
-        </section>
-
+        </div>
+      </section>
+      <section id="aether-holiday-quotes" className="text-white scroll-mt-[77px] border-t border-[#adcbef]/11 bg-[#050b16]">
+        <div className="mx-auto grid max-w-[1600px] gap-10 px-6 py-16 sm:px-10 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:px-[5.1%] lg:py-24">
+          <div>
+            <p className="mb-4 flex items-center gap-3 text-sm font-semibold tracking-[.13em] text-[#efc988]"><span className="h-px w-7 bg-[#efc988]"/>HOW AETHER WORKS</p>
+            <h2 className="holiday-display text-[clamp(35px,5vw,66px)] font-semibold leading-[1.05] tracking-[-.055em]">Work directly with<br/><span className="text-[#a7e6ff]">your engineer.</span></h2>
+          </div>
+          <div className="lg:pl-12">
+            <p className="text-[18px] leading-[1.7] text-[#c4d0df]">
+              I’m Akash Rajpoot, founder of Aether AI Solutions. I plan and build your product with you.
+              I use AI to explore designs, write code and test features. I review the work and make the final engineering decisions.
+            </p>
+            <a href="/about" className="group mt-4 inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-[#ffe6ac]">Meet the founder <Icon/></a>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }
+

@@ -9,7 +9,7 @@ import {
   X,
   ChevronDown,
   ArrowUpRight,
-  Code2,
+  Code2, Smartphone, Workflow, LayoutDashboard, Home, Train,
   BrainCircuit,
   CloudCog,
   Building2,
@@ -21,73 +21,54 @@ import {
    NAVIGATION DATA
 ========================================================= */
 
-const solutions = [
-  {
-    name: "Software Development",
-    description: "Custom applications and APIs",
-    icon: Code2,
-    href: "/solutions/software-development",
-  },
-  {
-    name: "AI & Automation",
-    description: "AI agents and smart workflows",
-    icon: BrainCircuit,
-    href: "/ai-agents-pricing",
-  },
-  {
-    name: "Cloud & DevOps",
-    description: "Cloud and infrastructure solutions",
-    icon: CloudCog,
-    href: "/solutions/cloud-devops",
-  },
-  {
-    name: "Enterprise IT",
-    description: "Business systems and integrations",
-    icon: Building2,
-    href: "/solutions/enterprise-it",
-  },
-  {
-    name: "SaaS Engineering",
-    description: "Scalable digital products",
-    icon: Layers3,
-    href: "/solutions/saas-engineering",
-  },
-  {
-    name: "Managed IT",
-    description: "Maintenance and support",
-    icon: ShieldCheck,
-    href: "/solutions/managed-it",
-  },
-];
+const productMap = {
+  council: { name: "Aether AI Council", description: "Compare answers from five AI agents", icon: BrainCircuit, href: "https://ai.aetheraisolutions.in" },
+  gharBuddy: { name: "GharBuddy", description: "Find and book home services", icon: Home, href: "https://gharbuddy.aetheraisolutions.in/" },
+  bharatRail: { name: "BharatRail AI", description: "Plan journeys and check train status", icon: Train, href: "https://bharatrail-ai.vercel.app/" },
+  examAI: { name: "ExamAI", description: "Practise for competitive exams", icon: GraduationCap, href: "https://exam-ai-amber.vercel.app/" },
+  pulse: { name: "The Pulse", description: "Follow headlines and live news", icon: Newspaper, href: "https://the-pulse-olive.vercel.app" },
+  streamFlix: { name: "StreamFlix AI", description: "Discover films with AI recommendations", icon: Film, href: "https://streamflix.aetheraisolutions.in" },
+  bharatPlay: { name: "BharatPlay", description: "Explore a streaming catalogue", icon: Film, href: "https://bharatplay.aetheraisolutions.in" },
+} as const;
 
 const groups = {
   Services: {
-    items: solutions,
+    items: [
+      { name: "Websites & Web Apps", description: "Sites, booking systems and portals", icon: Code2, href: "/solutions/software-development" },
+      { name: "Mobile App Development", description: "Discuss an iOS or Android app", icon: Smartphone, href: "/?plan=mobile-application#contact" },
+      { name: "AI Applications & Agents", description: "Compare AI agent packages", icon: BrainCircuit, href: "/ai-agents-pricing" },
+      { name: "Business Automation", description: "Connect tools and automate workflows", icon: Workflow, href: "/solutions/enterprise-it" },
+      { name: "SaaS & Product Development", description: "MVPs and subscription platforms", icon: Layers3, href: "/solutions/saas-engineering" },
+      { name: "Dashboards & Business Systems", description: "Discuss a reporting dashboard", icon: LayoutDashboard, href: "/?plan=business-dashboard#contact" },
+      { name: "Cloud & DevOps", description: "Infrastructure and deployment", icon: CloudCog, href: "/solutions/cloud-devops" },
+      { name: "Maintenance & Support", description: "Monitoring, updates and ongoing care", icon: ShieldCheck, href: "/solutions/managed-it" },
+    ],
     action: "Explore all services",
     href: "/services",
   },
   Industries: {
     items: [
-      { name: "Education", description: "ExamAI · Mock tests and practice", icon: GraduationCap },
-      { name: "Healthcare", description: "AURACARE · Patient appointments", icon: HeartPulse },
-      { name: "Media", description: "The Pulse · Live news coverage", icon: Newspaper },
-      { name: "Entertainment", description: "StreamFlix AI · Movie discovery", icon: Film },
+      { ...productMap.gharBuddy, name: "Home Services", description: "GharBuddy · Service bookings" },
+      { ...productMap.bharatRail, name: "Travel & Rail", description: "BharatRail AI · Journey planning" },
+      { ...productMap.examAI, name: "Education", description: "ExamAI · Mock tests and practice" },
+      { name: "Healthcare", description: "AURACARE · View code on GitHub", icon: HeartPulse, href: "https://github.com/egaost00-lgtm/auracare" },
+      { ...productMap.pulse, name: "Media", description: "The Pulse · Live news coverage" },
+      { ...productMap.streamFlix, name: "Entertainment", description: "StreamFlix AI · Movie discovery" },
     ],
-    action: "View these projects in our portfolio",
-    href: "/portfolio",
+    action: "Explore industry projects",
+    href: "/#portfolio",
   },
   Products: {
-    items: [
-      { name: "Aether AI Council", description: "Work with five AI agents", icon: BrainCircuit, href: "https://ai.aetheraisolutions.in/" },
-      { name: "ExamAI", description: "Practice for competitive exams", icon: GraduationCap, href: "https://exam-ai-amber.vercel.app/" },
-    ],
+    items: Object.values(productMap),
     action: "View all projects",
-    href: "/portfolio",
+    href: "/#portfolio",
   },
   Company: {
     items: [
-      { name: "About Aether", description: "Our work and founder", icon: Users, href: "/about" },
-      { name: "Contact", description: "Talk to us about your project", icon: Mail, href: "/contact" },
+      { name: "About Aether", description: "Meet Akash Rajpoot, our founder", icon: Users, href: "/about" },
+      { name: "Portfolio in numbers", description: "Projects, live products and code", icon: Building2, href: "/#stats" },
+      { name: "Contact", description: "Get in touch with Aether", icon: Mail, href: "/contact" },
+      { name: "Project enquiry", description: "Choose a service and pricing market", icon: Code2, href: "/#contact" },
     ],
     action: "Explore our work",
     href: "/portfolio",
@@ -107,7 +88,7 @@ export default function Navbar() {
   const toggle = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState<Group | null>(null);
   const [mobile, setMobile] = useState(false);
-  const [pricing, setPricing] = useState(false);
+  const [hash, setHash] = useState("");
   const [scrolled, setScrolled] = useState(false);
 
   function close() {
@@ -117,10 +98,14 @@ export default function Navbar() {
 
   useEffect(() => {
     close();
-    const sync = () => setPricing(location.hash === "#pricing");
+    const sync = () => setHash(window.location.hash);
     sync();
     window.addEventListener("hashchange", sync);
-    return () => window.removeEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("popstate", sync);
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -143,7 +128,7 @@ export default function Navbar() {
   }, []);
 
   function navigate(href: string) {
-    setPricing(href === "/#pricing");
+    setHash(href.includes("#") ? href.slice(href.indexOf("#")) : "");
     close();
   }
 
@@ -183,10 +168,12 @@ export default function Navbar() {
             {entries.map((name) => {
               if (name === "Home" || name === "Pricing" || name === "Portfolio") {
                 const href = pages[name];
-                const active = pathname === "/" ? (pricing ? name === "Pricing" : name === "Home") : pathname === href;
+                const active = pathname === "/"
+                  ? (hash === "#pricing" ? name === "Pricing" : hash === "#portfolio" ? name === "Portfolio" : name === "Home")
+                  : pathname === href;
                 return (
                   <Link key={name} href={href} onClick={() => navigate(href)}
-                    aria-current={active ? (name === "Pricing" ? "location" : "page") : undefined}
+                    aria-current={active ? (pathname === "/" && name !== "Home" ? "location" : "page") : undefined}
                     className={control + (active ? " text-[#50e8df]" : " text-slate-300")}>
                     {name}
                   </Link>
@@ -195,7 +182,7 @@ export default function Navbar() {
               const group = groups[name];
               const expanded = open === name;
               const selected = (name === "Services" && pathname === "/services") ||
-                group.items.some(item => "href" in item && item.href === pathname);
+                group.items.some(item => item.href === pathname);
               return (
                 <div key={name} onBlur={(event) => {
                   if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
@@ -209,21 +196,30 @@ export default function Navbar() {
                     <ChevronDown aria-hidden="true" size={15} className={`motion-safe:transition-transform ${expanded ? "rotate-180" : ""}`}/>
                   </button>
                   <div id={id + name + "panel"} hidden={!expanded}
-                    className="rounded-2xl border border-white/10 bg-[#0a121e] p-2 xl:absolute xl:inset-x-0 xl:top-full xl:mx-auto xl:mt-3 xl:max-h-[calc(100dvh-7rem)] xl:w-[660px] xl:overflow-y-auto xl:rounded-3xl xl:p-5 xl:shadow-2xl">
+                    className="rounded-2xl border border-white/10 bg-[#0a121e] p-2 xl:absolute xl:inset-x-0 xl:top-full xl:mx-auto xl:mt-3 xl:max-h-[calc(100dvh-7rem)] xl:w-[740px] xl:overflow-y-auto xl:rounded-3xl xl:p-5 xl:shadow-2xl">
                     <div className="grid gap-1 sm:grid-cols-2">
                       {group.items.map(item => {
                         const Icon = item.icon;
                         const content = (
                           <>
                             <Icon aria-hidden="true" size={20} className="mt-0.5 shrink-0 text-[#50e8df]"/>
-                            <span className="text-sm font-semibold">{item.name}
+                            <span className="min-w-0 text-sm font-semibold">{item.name}
                               <span className="mt-1 block text-xs font-normal leading-5 text-slate-300">{item.description}</span>
                             </span>
                           </>
                         );
                         const row = "flex items-start gap-3 rounded-xl p-3";
-                        if (!("href" in item)) return <div key={item.name} className={row}>{content}</div>;
                         const href = item.href;
+                        if (href.startsWith("https://")) {
+                          return (
+                            <a key={item.name} href={href} target="_blank" rel="noopener noreferrer"
+                              onClick={close} className={row + " hover:bg-white/10 " + focus}>
+                              {content}
+                              <ArrowUpRight aria-hidden="true" size={15} className="ml-auto mt-1 shrink-0 text-[#50e8df]" />
+                              <span className="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          );
+                        }
                         return (
                           <Link key={item.name} href={href} onClick={() => navigate(href)}
                             aria-current={pathname === href ? "page" : undefined}
@@ -244,7 +240,7 @@ export default function Navbar() {
           </div>
           <div className="mt-3 flex shrink-0 flex-col gap-2 text-center text-sm xl:mt-0 xl:flex-row xl:text-xs">
             <Link href="/signup" onClick={close} className={focus + " rounded-full border border-white/20 bg-white/5 px-4 py-3 font-medium hover:bg-white/10"}>Client Portal</Link>
-            <Link href="/contact" onClick={close} className={focus + " rounded-full bg-[#50e8df] px-5 py-3 font-semibold text-[#041214] hover:bg-[#8dfcf3]"}>Let&apos;s Build →</Link>
+            <Link href="/#contact" onClick={() => navigate("/#contact")} className={focus + " rounded-full bg-[#50e8df] px-5 py-3 font-semibold text-[#041214] hover:bg-[#8dfcf3]"}>Let&apos;s Build →</Link>
           </div>
         </nav>
       </div>

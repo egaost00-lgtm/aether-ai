@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight, Bot, Brain, Building2, Check, Code2, Globe, Rocket,
-  ShieldCheck, Workflow, Zap,
+  ShieldCheck, Workflow, Zap, CalendarDays, FileText, LayoutDashboard, ShoppingCart, Smartphone,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -19,7 +19,6 @@ type Plan = {
   icon: LucideIcon;
   description: string;
   features: string[];
-  highlight?: string;
 };
 
 const markets = {
@@ -33,10 +32,22 @@ const storageKey = "aether-pricing-market";
 
 const groups: { label: string; intro: string; monthly: boolean; plans: Plan[] }[] = [
   {
-    label: "Websites & AI",
-    intro: "Build a business website, automate a workflow or create a custom AI agent.",
+    label: "Websites & E-commerce",
+    intro: "Compare a campaign page, a business website and an online shop.",
     monthly: false,
     plans: [
+      {
+        ...servicePricing.landingPage,
+        icon: FileText,
+        description: "Promote a single offer and give visitors one clear next step.",
+        features: [
+          "One responsive campaign page",
+          "Enquiry form or call-to-action link",
+          "Mobile and desktop checks",
+          "Basic page metadata",
+          "Deployment assistance",
+        ],
+      },
       {
         ...servicePricing.businessWebsite,
         icon: Globe,
@@ -50,6 +61,87 @@ const groups: { label: string; intro: string; monthly: boolean; plans: Plan[] }[
           "Basic technical SEO setup",
           "Performance optimization",
           "Deployment assistance",
+        ],
+      },
+      {
+        ...servicePricing.ecommerceWebsite,
+        icon: ShoppingCart,
+        description: "Let customers browse your products and place orders online.",
+        features: [
+          "Product catalogue and product pages",
+          "Shopping cart and checkout",
+          "Payment gateway integration",
+          "Order confirmation flow",
+          "Checkout testing",
+          "Catalogue size and shipping rules agreed in advance",
+        ],
+      },
+    ],
+  },
+  {
+    label: "Apps & Platforms",
+    intro: "Choose a web application, a booking system or a mobile app.",
+    monthly: false,
+    plans: [
+      {
+        ...servicePricing.customWebApplication,
+        icon: Code2,
+        description: "Give customers or staff a browser-based workspace for a specific task.",
+        features: [
+          "One core business workflow",
+          "Sign-in and access controls",
+          "Database-backed forms and records",
+          "Responsive interface",
+          "Testing and deployment",
+          "Integrations scoped separately",
+        ],
+      },
+      {
+        ...servicePricing.bookingPlatform,
+        icon: CalendarDays,
+        description: "Let customers choose a service, find an available time and request a booking.",
+        features: [
+          "Service catalogue and availability",
+          "Booking and confirmation flow",
+          "Booking management view",
+          "Scheduling rules agreed in advance",
+          "Mobile-friendly pages",
+          "Testing and deployment",
+        ],
+      },
+      {
+        ...servicePricing.mobileApplication,
+        icon: Smartphone,
+        description: "Bring a core customer or team workflow to a mobile app.",
+        features: [
+          "Target platform agreed before quoting",
+          "Mobile screens and navigation",
+          "One core user workflow",
+          "Agreed API connections",
+          "Testing on agreed devices",
+          "Release preparation",
+        ],
+      },
+    ],
+  },
+  {
+    label: "AI & Automation",
+    intro: "Compare a custom assistant, an automated workflow and a reporting dashboard.",
+    monthly: false,
+    plans: [
+      {
+        ...servicePricing.aiAgentDevelopment,
+        icon: Bot,
+        description: "Build an agent that answers questions using your business knowledge and tools.",
+        features: [
+          "One defined AI agent",
+          "Business knowledge integration",
+          "Selected tool & API connections",
+          "AI agent discovery & design",
+          "LLM integration",
+          "Conversation flow configuration",
+          "Testing & deployment",
+          "Initial optimization & handover",
         ],
       },
       {
@@ -68,26 +160,23 @@ const groups: { label: string; intro: string; monthly: boolean; plans: Plan[] }[
         ],
       },
       {
-        ...servicePricing.aiAgentDevelopment,
-        icon: Bot,
-        highlight: "Featured",
-        description: "Build an agent that answers questions using your business knowledge and tools.",
+        ...servicePricing.businessDashboard,
+        icon: LayoutDashboard,
+        description: "Track sales, orders or operations without switching between spreadsheets.",
         features: [
-          "One defined AI agent",
-          "Business knowledge integration",
-          "Selected tool & API connections",
-          "AI agent discovery & design",
-          "LLM integration",
-          "Conversation flow configuration",
-          "Testing & deployment",
-          "Initial optimization & handover",
+          "One dashboard with agreed metrics",
+          "Connection to an agreed data source",
+          "Charts and filters",
+          "Access controls",
+          "Data validation",
+          "Dashboard handover",
         ],
       },
     ],
   },
   {
-    label: "Products & SaaS",
-    intro: "Compare a first product release, a larger software platform and an AI system spanning multiple teams.",
+    label: "SaaS & Products",
+    intro: "Compare an initial product release, a SaaS platform and a larger AI implementation.",
     monthly: false,
     plans: [
       {
@@ -140,10 +229,22 @@ const groups: { label: string; intro: string; monthly: boolean; plans: Plan[] }[
     ],
   },
   {
-    label: "Monthly support",
-    intro: "Choose ongoing maintenance, regular improvements or support for business-critical systems.",
+    label: "Monthly Support",
+    intro: "Compare basic website upkeep, application maintenance, ongoing improvements and incident support.",
     monthly: true,
     plans: [
+      {
+        ...carePricing.websiteCare,
+        icon: ShieldCheck,
+        description: "Maintain an existing business website with a limited monthly plan.",
+        features: [
+          "Minor fixes within agreed limits",
+          "Routine security updates",
+          "Monthly website health check",
+          "Agreed maintenance hours and support window",
+          "New pages and major changes quoted separately",
+        ],
+      },
       {
         ...carePricing.essentialCare,
         icon: ShieldCheck,
@@ -159,7 +260,6 @@ const groups: { label: string; intro: string; monthly: boolean; plans: Plan[] }[
       {
         ...carePricing.growthCare,
         icon: Zap,
-        highlight: "Recommended",
         description: "Improve your product each month and manage how your AI tools use APIs.",
         features: [
           "Everything in Essential Care",
@@ -206,7 +306,7 @@ const enterprise: Plan = {
 
 function contactLink(name: string, currency: string) {
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  return `/contact?plan=${encodeURIComponent(slug)}&market=${currency}`;
+  return `/?plan=${encodeURIComponent(slug)}&market=${currency}#contact`;
 }
 
 const focus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300";
@@ -267,7 +367,7 @@ export default function Pricing() {
             What will your <span className="bg-gradient-to-r from-amber-300 via-amber-100 to-white bg-clip-text text-transparent">project cost?</span>
           </h2>
           <p className="mx-auto mt-5 max-w-xl leading-7 text-gray-300">
-            Choose your market and compare starting prices. We confirm the scope and final cost in a written proposal.
+            Choose your market and a category. Compare starting prices and included features. Your written proposal confirms the scope and final price.
           </p>
         </header>
 
@@ -279,51 +379,82 @@ export default function Pricing() {
             </button>
           ))}
         </div>
-        <p className="mt-3 text-center text-xs leading-5 text-gray-400">Each market has its own rates. Prices are set independently of exchange rates.</p>
+        <p className="mt-3 text-center text-xs leading-5 text-gray-400">Rates are set separately for each market.</p>
 
-        <div role="group" aria-label="Type of work" className="mt-10 grid gap-2 sm:grid-cols-3 sm:gap-4">
-          {groups.map((option, index) => (
-            <button key={option.label} type="button" aria-pressed={selected === index} aria-controls="pricing-plans"
-              onClick={() => setSelected(index)}
-              className={`${focus} flex min-h-12 items-center justify-center gap-2 rounded-2xl border px-3 py-3 text-sm font-semibold transition-colors sm:py-4 lg:text-base ${selected === index ? "border-amber-200/60 bg-amber-200/10 text-amber-200" : "border-white/10 bg-white/[0.035] text-gray-300 hover:border-white/30"}`}>
-              {option.label}
-            </button>
-          ))}
+        <div role="group" aria-label="Type of work" className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {groups.map((option, index) => {
+            const example = option.plans[0]!;
+            const amount = example[field];
+            const active = selected === index;
+            return (
+              <button
+                key={option.label}
+                type="button"
+                aria-pressed={active}
+                aria-controls="pricing-plans"
+                onClick={() => {
+                  if (!active) {
+                    setSelected(index);
+                    setExpanded(false);
+                  }
+                }}
+                className={`${focus} flex min-w-0 flex-col gap-1 rounded-2xl border px-4 py-4 text-left transition-colors sm:px-5 ${active
+                  ? "border-amber-200/60 bg-amber-200/10 text-amber-200"
+                  : "border-white/15 bg-white/[0.035] text-white hover:border-white/40"}`}
+              >
+                <span className="flex w-full items-center justify-between gap-2 font-semibold">
+                  {option.label}
+                  {active && <Check size={18} aria-hidden="true" className="shrink-0" />}
+                </span>
+                <span className="text-sm leading-6 text-gray-300">
+                  {example.name} · <span className="font-medium text-amber-100 tabular-nums">{amount}</span>
+                  {option.monthly && " per month"}
+                </span>
+              </button>
+            );
+          })}
+          <a href="#enterprise-pricing" className={`${focus} flex flex-col justify-center gap-1 rounded-2xl border border-white/15 bg-white/[0.035] px-4 py-4 hover:border-white/40 sm:px-5`}>
+            <span className="flex items-center justify-between gap-2 font-semibold">{enterprise.name}<ArrowRight size={17} aria-hidden="true" /></span>
+            <span className="text-sm leading-6 text-amber-100">{enterprisePrice}</span>
+          </a>
         </div>
+        <p className="mt-4 text-center text-sm leading-6 text-gray-300">
+          Mobile apps and bookings are under Apps &amp; Platforms. Find business dashboards under AI &amp; Automation.
+        </p>
 
         <div className="my-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
           <p aria-live="polite" aria-atomic="true" className="max-w-3xl text-sm leading-6 text-gray-300">
-            <span className="sr-only">{group.label}, {currency}. </span>{group.intro}
+            <span className="mb-1 block font-semibold text-white">{group.label} · {currency}</span>{group.intro}
           </p>
           <button type="button" aria-expanded={expanded} aria-controls="pricing-plans" onClick={() => setExpanded(value => !value)}
             className={`${focus} min-h-11 rounded-lg text-sm font-semibold text-amber-200 underline underline-offset-4 hover:text-white`}>
-            {expanded ? "Show highlights only" : "Compare all features"}
+            {expanded ? "Show highlights only" : "Show all features"}
           </button>
         </div>
 
-        <div id="pricing-plans" className="grid gap-5 lg:grid-cols-3">
+        <div id="pricing-plans" className={`grid gap-5 ${group.monthly ? "md:grid-cols-2 xl:grid-cols-4" : "lg:grid-cols-3"}`}>
           {group.plans.map(plan => {
             const Icon = plan.icon;
             const price = plan[field];
             const custom = price === "Custom Quote";
             const label = custom ? "Request a quote" : group.monthly ? "Discuss support" : "Discuss your project";
             return (
-              <article key={plan.name} className={`${glass} flex min-w-0 flex-col p-6 transition-colors sm:p-7 ${plan.highlight ? "border-amber-200/50 bg-gradient-to-br from-amber-200/10 to-white/[0.04]" : "border-white/[0.14] bg-white/[0.055] hover:border-amber-200/30"}`}>
+              <article key={plan.name} className={`${glass} flex min-w-0 flex-col p-6 transition-colors sm:p-7 border-white/[0.14] bg-white/[0.055] hover:border-amber-200/30`}>
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="grid h-12 w-12 place-items-center rounded-2xl border border-amber-200/20 bg-amber-200/10 text-amber-200">
                     <Icon aria-hidden="true" size={23} />
                   </span>
-                  {plan.highlight && <span className="rounded-full bg-amber-200/10 px-3 py-1.5 text-xs font-semibold text-amber-200">{plan.highlight}</span>}
+                  <span className="text-xs font-semibold tracking-wider text-amber-100">{currency}</span>
                 </div>
                 <h3 className="mt-5 text-2xl font-bold tracking-tight">{plan.name}</h3>
                 <p className="mt-4 text-3xl font-bold tracking-tight text-amber-200 tabular-nums [overflow-wrap:anywhere] xl:text-4xl">{price}</p>
                 <p className="mt-1 text-sm text-gray-300">{custom ? "Quoted after discovery" : group.monthly ? "Per month" : "One-time project · Starting price"}</p>
                 <p className="mt-5 text-sm leading-6 text-gray-300 lg:min-h-[72px]">{plan.description}</p>
                 <div className="mb-7 mt-5 grow border-t border-white/10 pt-5">
-                  <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-amber-100">{expanded ? "Illustrative scope" : "Highlights"}</p>
+                  <p className="mb-4 text-xs font-semibold uppercase tracking-[0.16em] text-amber-100">{expanded ? "Example scope" : "Highlights"}</p>
                   <Features items={expanded ? plan.features : plan.features.slice(0, 3)} />
                 </div>
-                <Link href={contactLink(plan.name, currency)} className={plan.highlight ? gold : outline}>
+                <Link href={contactLink(plan.name, currency)} className={outline}>
                   {label}<span className="sr-only"> for {plan.name}</span>
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
@@ -335,10 +466,10 @@ export default function Pricing() {
         <p className="mt-5 text-sm leading-6 text-gray-400">
           {group.monthly
             ? "Monthly support depends on an agreed contract, coverage schedule, included hours, response targets and exclusions. Major features, infrastructure and AI usage are quoted separately."
-            : "These are examples of project scope. Infrastructure, third-party services and AI usage may cost extra."}
+            : "Project prices cover the agreed build. Hosting, third-party subscriptions and AI usage may cost extra."}
         </p>
 
-        <article className={`${glass} mt-9 border-white/15 bg-white/[0.045] p-6 sm:p-8`}>
+        <article id="enterprise-pricing" className={`${glass} scroll-mt-28 mt-9 border-white/15 bg-white/[0.045] p-6 sm:p-8`}>
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="max-w-xl">
               <h3 className="flex items-center gap-3 text-2xl font-bold tracking-tight">
@@ -360,17 +491,17 @@ export default function Pricing() {
         <div className={`${glass} mt-5 flex flex-col items-start justify-between gap-6 border-amber-200/20 bg-amber-200/[0.045] p-6 sm:p-8 md:flex-row md:items-center`}>
           <div className="max-w-xl">
             <h3 className="flex items-center gap-3 text-2xl font-bold tracking-tight"><Bot className="shrink-0 text-amber-200" aria-hidden="true" />WhatsApp & Instagram AI agents</h3>
-            <p className="mt-3 leading-7 text-gray-300">For lead qualification, customer support and connected workflows, compare setup fees and monthly service plans.</p>
+            <p className="mt-3 leading-7 text-gray-300">These channel-specific packages have a setup fee and a monthly service fee. Compare them separately from one-time custom AI agent development.</p>
           </div>
           <Link href="/ai-agents-pricing" className={gold + " shrink-0"}>View AI agent pricing <ArrowRight size={16} aria-hidden="true" /></Link>
         </div>
 
         <div className="mx-auto mt-9 max-w-3xl text-center">
           <p className="text-gray-200">Need a different scope?{" "}
-            <Link href="/contact" className={`${focus} rounded font-semibold text-amber-200 underline underline-offset-4`}>Discuss a custom project</Link>
+            <Link href={`/?market=${currency}#contact`} className={`${focus} rounded font-semibold text-amber-200 underline underline-offset-4`}>Discuss a custom project</Link>
           </p>
           <p className="mt-5 text-xs leading-6 text-gray-400">
-            All prices are indicative starting estimates, not binding quotations. A written proposal confirms final fees, deliverables, timelines, applicable taxes, hosting, third-party subscriptions and AI usage charges.
+            Starting prices are estimates. Your written proposal confirms fees, deliverables, timelines, applicable taxes, hosting, subscriptions and AI usage charges.
           </p>
         </div>
       </div>
